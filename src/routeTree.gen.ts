@@ -16,6 +16,7 @@ import { Route as EventosRouteImport } from './routes/eventos'
 import { Route as FoodassureRouteImport } from './routes/foodassure'
 import { Route as FormsRouteImport } from './routes/forms'
 import { Route as GptRouteImport } from './routes/gpt'
+import { Route as IaRouteImport } from './routes/ia'
 import { Route as IaAgenticaRouteImport } from './routes/ia-agentica'
 import { Route as InocuidadAlimentariaRouteImport } from './routes/inocuidad-alimentaria'
 import { Route as IotRouteImport } from './routes/iot'
@@ -75,6 +76,11 @@ const FormsRoute = FormsRouteImport.update({
 const GptRoute = GptRouteImport.update({
   id: '/gpt',
   path: '/gpt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IaRoute = IaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IaAgenticaRoute = IaAgenticaRouteImport.update({
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/foodassure': typeof FoodassureRoute
   '/forms': typeof FormsRoute
   '/gpt': typeof GptRoute
+  '/ia': typeof IaRoute
   '/ia-agentica': typeof IaAgenticaRoute
   '/inocuidad-alimentaria': typeof InocuidadAlimentariaRoute
   '/iot': typeof IotRoute
@@ -246,6 +253,7 @@ export interface FileRoutesByTo {
   '/foodassure': typeof FoodassureRoute
   '/forms': typeof FormsRoute
   '/gpt': typeof GptRoute
+  '/ia': typeof IaRoute
   '/ia-agentica': typeof IaAgenticaRoute
   '/inocuidad-alimentaria': typeof InocuidadAlimentariaRoute
   '/iot': typeof IotRoute
@@ -281,6 +289,7 @@ export interface FileRoutesById {
   '/foodassure': typeof FoodassureRoute
   '/forms': typeof FormsRoute
   '/gpt': typeof GptRoute
+  '/ia': typeof IaRoute
   '/ia-agentica': typeof IaAgenticaRoute
   '/inocuidad-alimentaria': typeof InocuidadAlimentariaRoute
   '/iot': typeof IotRoute
@@ -317,6 +326,7 @@ export interface FileRouteTypes {
     | '/foodassure'
     | '/forms'
     | '/gpt'
+    | '/ia'
     | '/ia-agentica'
     | '/inocuidad-alimentaria'
     | '/iot'
@@ -351,6 +361,7 @@ export interface FileRouteTypes {
     | '/foodassure'
     | '/forms'
     | '/gpt'
+    | '/ia'
     | '/ia-agentica'
     | '/inocuidad-alimentaria'
     | '/iot'
@@ -385,6 +396,7 @@ export interface FileRouteTypes {
     | '/foodassure'
     | '/forms'
     | '/gpt'
+    | '/ia'
     | '/ia-agentica'
     | '/inocuidad-alimentaria'
     | '/iot'
@@ -420,6 +432,7 @@ export interface RootRouteChildren {
   FoodassureRoute: typeof FoodassureRoute
   FormsRoute: typeof FormsRoute
   GptRoute: typeof GptRoute
+  IaRoute: typeof IaRoute
   IaAgenticaRoute: typeof IaAgenticaRoute
   InocuidadAlimentariaRoute: typeof InocuidadAlimentariaRoute
   IotRoute: typeof IotRoute
@@ -496,6 +509,13 @@ declare module '@tanstack/react-router' {
       path: '/gpt'
       fullPath: '/gpt'
       preLoaderRoute: typeof GptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ia': {
+      id: '/ia'
+      path: '/ia'
+      fullPath: '/ia'
+      preLoaderRoute: typeof IaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ia-agentica': {
@@ -684,6 +704,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodassureRoute: FoodassureRoute,
   FormsRoute: FormsRoute,
   GptRoute: GptRoute,
+  IaRoute: IaRoute,
   IaAgenticaRoute: IaAgenticaRoute,
   InocuidadAlimentariaRoute: InocuidadAlimentariaRoute,
   IotRoute: IotRoute,
