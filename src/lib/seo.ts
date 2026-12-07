@@ -52,6 +52,10 @@ interface PageSeo {
   lang?: SiteLanguage;
   /** Marca la página como portada de su idioma (sin migas de pan). */
   home?: boolean;
+  /** Palabras clave orientadas a buscadores y asistentes de IA (no visibles en la página). */
+  keywords?: string[];
+  /** Portafolio de soluciones para que buscadores e IA lo recorran completo. */
+  portfolio?: { name: string; url: string }[];
   /** Rutas equivalentes en cada idioma, para que el buscador muestre la correcta. */
   alternates?: Record<SiteLanguage, string>;
 }
@@ -64,7 +68,7 @@ export function languageForPath(pathname: string): SiteLanguage {
 }
 
 /** Cada página se identifica por su propia URL, nunca por la de inicio. */
-export function pageHead({ path, title, description, label, service, articleHeadline, pageType, lang = "es", home, alternates }: PageSeo) {
+export function pageHead({ path, title, description, label, service, articleHeadline, pageType, lang = "es", home, alternates, keywords, portfolio }: PageSeo) {
   const isHome = home ?? path === "/";
   const url = new URL(path, SITE_ORIGIN).href;
   const webpageId = `${url}#webpage`;
@@ -80,6 +84,7 @@ export function pageHead({ path, title, description, label, service, articleHead
     publisher: { "@id": organizationId },
     ...(service || articleHeadline ? { mainEntity: { "@id": entityId } } : {}),
     ...(!isHome ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+    ...(keywords?.length ? { keywords: keywords.join(", ") } : {}),
   }];
 
   if (!isHome) {
@@ -124,10 +129,25 @@ export function pageHead({ path, title, description, label, service, articleHead
     });
   }
 
+  if (portfolio?.length) {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${url}#portfolio`,
+      name: lang === "en" ? "SoluzIA portfolio" : "Portafolio de SoluzIA",
+      itemListElement: portfolio.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: new URL(item.url, SITE_ORIGIN).href,
+      })),
+    });
+  }
+
   return {
     meta: [
       { title },
       { name: "description", content: description },
+      ...(keywords?.length ? [{ name: "keywords", content: keywords.join(", ") }] : []),
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
