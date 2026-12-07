@@ -2,7 +2,7 @@
 
 Web de **SoluzIA Knowation Consulting**, servida en `https://soluzia.com.co` mediante **GitHub Pages** con despliegue automático.
 
-- **Producción:** https://soluzia.com.co (alias con redirección 301: `soluzia.click`, `www`)
+- **Producción:** https://soluzia.com.co (alias con redirección 301: `soluzia.click`, `soluzia.info`, `www`)
 - **Repositorio:** este mismo (`soluzia-knowation-consulting.github.io`)
 - **Deploy:** automático en cada push a `main` (workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), ~1 min)
 
@@ -53,7 +53,7 @@ Requisitos: Node.js 20+ (el CI usa Node 24). Las imágenes viven en `public/asse
 | A ×4 | `@` | `185.199.108-111.153` | IPs de GitHub Pages, solo DNS |
 | AAAA ×4 | `@` | `2606:50c0:8000-8003::153` | |
 | CNAME | `www` | `soluzia-knowation-consulting.github.io` | solo DNS |
-| CNAME | `@` (zona `soluzia.click`) | proxy Cloudflare | + regla de redirección 301 dinámica a `soluzia.com.co` |
+| CNAME | `@` (zonas `soluzia.click` y `soluzia.info`) | proxy Cloudflare | + regla de redirección 301 dinámica a `soluzia.com.co` |
 
 ## Notas de migración (histórico)
 
