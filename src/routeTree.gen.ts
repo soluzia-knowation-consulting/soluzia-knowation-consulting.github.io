@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AgenticRouteImport } from './routes/agentic'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as EventosRouteImport } from './routes/eventos'
 import { Route as FoodassureRouteImport } from './routes/foodassure'
@@ -51,6 +52,11 @@ const IndexRoute = IndexRouteImport.update({
 const AgenticRoute = AgenticRouteImport.update({
   id: '/agentic',
   path: '/agentic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -130,14 +136,14 @@ const TraceRoute = TraceRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogFsma204Route = BlogFsma204RouteImport.update({
-  id: '/blog/fsma-204',
-  path: '/blog/fsma-204',
-  getParentRoute: () => rootRouteImport,
+  id: '/fsma-204',
+  path: '/fsma-204',
+  getParentRoute: () => BlogRoute,
 } as any)
 const BlogTrazabilidadRoute = BlogTrazabilidadRouteImport.update({
-  id: '/blog/trazabilidad',
-  path: '/blog/trazabilidad',
-  getParentRoute: () => rootRouteImport,
+  id: '/trazabilidad',
+  path: '/trazabilidad',
+  getParentRoute: () => BlogRoute,
 } as any)
 const EnIndexRoute = EnIndexRouteImport.update({
   id: '/en/',
@@ -213,6 +219,7 @@ const EnBlogTraceabilityRoute = EnBlogTraceabilityRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agentic': typeof AgenticRoute
+  '/blog': typeof BlogRouteWithChildren
   '/contacto': typeof ContactoRoute
   '/eventos': typeof EventosRoute
   '/foodassure': typeof FoodassureRoute
@@ -248,6 +255,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agentic': typeof AgenticRoute
+  '/blog': typeof BlogRouteWithChildren
   '/contacto': typeof ContactoRoute
   '/eventos': typeof EventosRoute
   '/foodassure': typeof FoodassureRoute
@@ -284,6 +292,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agentic': typeof AgenticRoute
+  '/blog': typeof BlogRouteWithChildren
   '/contacto': typeof ContactoRoute
   '/eventos': typeof EventosRoute
   '/foodassure': typeof FoodassureRoute
@@ -321,6 +330,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/agentic'
+    | '/blog'
     | '/contacto'
     | '/eventos'
     | '/foodassure'
@@ -356,6 +366,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/agentic'
+    | '/blog'
     | '/contacto'
     | '/eventos'
     | '/foodassure'
@@ -391,6 +402,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/agentic'
+    | '/blog'
     | '/contacto'
     | '/eventos'
     | '/foodassure'
@@ -427,6 +439,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgenticRoute: typeof AgenticRoute
+  BlogRoute: typeof BlogRouteWithChildren
   ContactoRoute: typeof ContactoRoute
   EventosRoute: typeof EventosRoute
   FoodassureRoute: typeof FoodassureRoute
@@ -442,8 +455,6 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TerminosYCondicionesRoute: typeof TerminosYCondicionesRoute
   TraceRoute: typeof TraceRoute
-  BlogFsma204Route: typeof BlogFsma204Route
-  BlogTrazabilidadRoute: typeof BlogTrazabilidadRoute
   EnAgenticRoute: typeof EnAgenticRoute
   EnContactRoute: typeof EnContactRoute
   EnEventsRoute: typeof EnEventsRoute
@@ -474,6 +485,13 @@ declare module '@tanstack/react-router' {
       path: '/agentic'
       fullPath: '/agentic'
       preLoaderRoute: typeof AgenticRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -583,17 +601,17 @@ declare module '@tanstack/react-router' {
     }
     '/blog/fsma-204': {
       id: '/blog/fsma-204'
-      path: '/blog/fsma-204'
+      path: '/fsma-204'
       fullPath: '/blog/fsma-204'
       preLoaderRoute: typeof BlogFsma204RouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof BlogRoute
     }
     '/blog/trazabilidad': {
       id: '/blog/trazabilidad'
-      path: '/blog/trazabilidad'
+      path: '/trazabilidad'
       fullPath: '/blog/trazabilidad'
       preLoaderRoute: typeof BlogTrazabilidadRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof BlogRoute
     }
     '/en/': {
       id: '/en/'
@@ -696,9 +714,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BlogRouteChildren {
+  BlogFsma204Route: typeof BlogFsma204Route
+  BlogTrazabilidadRoute: typeof BlogTrazabilidadRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogFsma204Route: BlogFsma204Route,
+  BlogTrazabilidadRoute: BlogTrazabilidadRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgenticRoute: AgenticRoute,
+  BlogRoute: BlogRouteWithChildren,
   ContactoRoute: ContactoRoute,
   EventosRoute: EventosRoute,
   FoodassureRoute: FoodassureRoute,
@@ -715,8 +746,6 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TerminosYCondicionesRoute: TerminosYCondicionesRoute,
   TraceRoute: TraceRoute,
-  BlogFsma204Route: BlogFsma204Route,
-  BlogTrazabilidadRoute: BlogTrazabilidadRoute,
   EnAgenticRoute: EnAgenticRoute,
   EnContactRoute: EnContactRoute,
   EnEventsRoute: EnEventsRoute,
