@@ -4,7 +4,7 @@ import { pageHead } from "@/lib/seo";
 import { SoluziaPage } from "@/components/SoluziaPage";
 import html from "@/content/pages/en/Main.html?raw";
 
-const title = "SoluzIA | Technology that powers the results of your operation";
+const title = "SoluzIA | Technology that empowers your operations";
 const description = "We understand the challenges of your operation in depth and turn them into tailored solutions: process consulting, food traceability (FSMA 204), software, IoT and artificial intelligence in Colombia and the United States.";
 const keywords = [
   "food traceability", "FSMA 204", "food safety", "HACCP",

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/en/contact")({
   head: () => pageHead({
     path: "/en/contact",
     title: "Contact and business advisory | SoluzIA",
-    description: "Talk with SoluzIA about food traceability, FSMA 204, IoT, digitization and artificial intelligence. Request an initial session.",
+    description: "Talk with SoluzIA about food traceability, FSMA 204, IoT, digitization and artificial intelligence. Request an initial consultation.",
     label: "Contact",
     lang: "en",
     alternates: { es: "/contacto", en: "/en/contact" },
