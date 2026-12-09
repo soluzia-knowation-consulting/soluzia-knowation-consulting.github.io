@@ -48,7 +48,11 @@ export function sitemapXML(baseURL, paths, lastmodByPath = {}) {
   const urls = uniqueURLs(baseURL, paths);
   const originHref = new URL(baseURL).href; // termina en "/"
   const entries = urls.map((href) => {
-    const path = href.startsWith(originHref) ? `/${href.slice(originHref.length)}` : "/";
+    // La URL queda percent-encodada (válida para <loc>), pero la clave de lastmod
+    // se decodifica para coincidir con la ruta prerenderizada (ej. "política-...").
+    const path = href.startsWith(originHref)
+      ? decodeURIComponent(`/${href.slice(originHref.length)}`)
+      : "/";
     const lastmod = lastmodByPath[path];
     return `<url><loc>${escape(href)}</loc>${lastmod ? `<lastmod>${escape(lastmod)}</lastmod>` : ""}</url>`;
   });

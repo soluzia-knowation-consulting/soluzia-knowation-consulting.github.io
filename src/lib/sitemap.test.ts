@@ -41,4 +41,12 @@ describe("Sitemap generado en el postbuild", () => {
     expect(xml).toContain(`<loc>${BASE}/trace/</loc></url>`);
     expect(xml).not.toContain(`<loc>${BASE}/trace/</loc><lastmod>`);
   });
+
+  it("resuelve el lastmod de rutas con acentos aunque la URL quede encodada", () => {
+    const path = "/política-de-tratamiento-de-datos/";
+    const xml = sitemapXML(BASE, [path], { [path]: "2026-12-09" });
+    expect(xml).toContain(
+      `<loc>${BASE}/pol%C3%ADtica-de-tratamiento-de-datos/</loc><lastmod>2026-12-09</lastmod>`,
+    );
+  });
 });
