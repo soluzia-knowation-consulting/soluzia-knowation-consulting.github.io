@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { RouteError } from "@/components/RouteError";
 import { languageForPath, serializeStructuredData, siteStructuredData } from "@/lib/seo";
+import { SITE_VERSION } from "@/generated/version";
 import { VoiceWidget } from "@/components/VoiceWidget";
 
 function NotFoundComponent() {
@@ -78,6 +79,13 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        {/* Versión discreta del sitio, generada por scripts/version.mjs. */}
+        <span
+          aria-hidden="true"
+          className="fixed bottom-1 left-1 z-10 text-[10px] text-muted-foreground/40 select-none"
+        >
+          v{SITE_VERSION}
+        </span>
         <Scripts />
       </body>
     </html>

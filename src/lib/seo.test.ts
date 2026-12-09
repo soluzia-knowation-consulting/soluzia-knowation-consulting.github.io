@@ -62,6 +62,38 @@ describe("Identidad de las páginas en buscadores", () => {
     ]);
   });
 
+  it("comparte la imagen por defecto con dimensiones para vistas previas", () => {
+    const head = pageHead({ path: "/trace", title: "Trace", description: "Trazabilidad", label: "Trace" });
+    expect(head.meta.find((tag) => "property" in tag && tag.property === "og:image")?.content)
+      .toBe("https://soluzia.com.co/assets/soluzia-0.jpg");
+    expect(head.meta.find((tag) => "property" in tag && tag.property === "og:image:width")?.content).toBe("1600");
+    expect(head.meta.find((tag) => "property" in tag && tag.property === "og:image:height")?.content).toBe("900");
+    expect(head.meta.find((tag) => "name" in tag && tag.name === "twitter:image")?.content)
+      .toBe("https://soluzia.com.co/assets/soluzia-0.jpg");
+  });
+
+  it("respeta la imagen propia de cada página al compartirla", () => {
+    const head = pageHead({ path: "/trace", title: "Trace", description: "Trazabilidad", label: "Trace", image: "/assets/soluzia-2.jpg" });
+    expect(head.meta.find((tag) => "property" in tag && tag.property === "og:image")?.content)
+      .toBe("https://soluzia.com.co/assets/soluzia-2.jpg");
+    expect(head.meta.find((tag) => "name" in tag && tag.name === "twitter:image")?.content)
+      .toBe("https://soluzia.com.co/assets/soluzia-2.jpg");
+  });
+
+  it("declara el título, la descripción y la dirección canónica de cada página", () => {
+    const head = pageHead({ path: "/foodassure", title: "Consultoría FSMA 204", description: "Diagnóstico y plan", label: "FoodAssure" });
+    expect(head.meta.find((tag) => "title" in tag)?.title).toBe("Consultoría FSMA 204");
+    expect(head.meta.find((tag) => "name" in tag && tag.name === "description")?.content).toBe("Diagnóstico y plan");
+    expect(head.links[0]).toEqual({ rel: "canonical", href: "https://soluzia.com.co/foodassure" });
+  });
+
+  it("enlaza los idiomas y la dirección por defecto de las páginas traducidas", () => {
+    const head = pageHead({ path: "/en/trace", title: "Trace", description: "Traceability", label: "Trace", lang: "en", alternates: { es: "/trace", en: "/en/trace" } });
+    expect(head.links).toContainEqual({ rel: "alternate", hrefLang: "es", href: "https://soluzia.com.co/trace" });
+    expect(head.links).toContainEqual({ rel: "alternate", hrefLang: "en", href: "https://soluzia.com.co/en/trace" });
+    expect(head.links).toContainEqual({ rel: "alternate", hrefLang: "x-default", href: "https://soluzia.com.co/trace" });
+  });
+
   it("declara la portada en inglés con su propia dirección y su pareja en español", () => {
     const head = pageHead({ path: "/en", title: "Home", description: "English", label: "SoluzIA", lang: "en", home: true, alternates: { es: "/", en: "/en" } });
     expect(head.links[0]).toEqual({ rel: "canonical", href: "https://soluzia.com.co/en" });

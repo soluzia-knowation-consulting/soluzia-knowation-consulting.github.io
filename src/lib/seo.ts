@@ -58,6 +58,8 @@ interface PageSeo {
   portfolio?: { name: string; url: string }[];
   /** Preguntas frecuentes de la página, para resultados enriquecidos y buscadores de IA. */
   faq?: { question: string; answer: string }[];
+  /** Imagen para compartir en redes; por defecto la portada 1600x900. */
+  image?: string;
   /** Rutas equivalentes en cada idioma, para que el buscador muestre la correcta. */
   alternates?: Record<SiteLanguage, string>;
 }
@@ -70,9 +72,10 @@ export function languageForPath(pathname: string): SiteLanguage {
 }
 
 /** Cada página se identifica por su propia URL, nunca por la de inicio. */
-export function pageHead({ path, title, description, label, service, articleHeadline, pageType, lang = "es", home, alternates, keywords, portfolio, faq }: PageSeo) {
+export function pageHead({ path, title, description, label, service, articleHeadline, pageType, lang = "es", home, alternates, keywords, portfolio, faq, image }: PageSeo) {
   const isHome = home ?? path === "/";
   const url = new URL(path, SITE_ORIGIN).href;
+  const shareImage = new URL(image ?? "/assets/soluzia-0.jpg", SITE_ORIGIN).href;
   const webpageId = `${url}#webpage`;
   const entityId = `${url}#${articleHeadline ? "article" : "service"}`;
   const graph: StructuredData[] = [{
@@ -167,9 +170,13 @@ export function pageHead({ path, title, description, label, service, articleHead
       { property: "og:description", content: description },
       { property: "og:url", content: url },
       { property: "og:type", content: articleHeadline ? "article" : "website" },
+      { property: "og:image", content: shareImage },
+      { property: "og:image:width", content: "1600" },
+      { property: "og:image:height", content: "900" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { name: "twitter:image", content: shareImage },
       ...(lang === "en" ? [{ property: "og:locale", content: "en_US" }] : []),
     ],
     links: [
