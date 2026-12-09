@@ -56,6 +56,8 @@ interface PageSeo {
   keywords?: string[];
   /** Portafolio de soluciones para que buscadores e IA lo recorran completo. */
   portfolio?: { name: string; url: string }[];
+  /** Preguntas frecuentes de la página, para resultados enriquecidos y buscadores de IA. */
+  faq?: { question: string; answer: string }[];
   /** Rutas equivalentes en cada idioma, para que el buscador muestre la correcta. */
   alternates?: Record<SiteLanguage, string>;
 }
@@ -68,7 +70,7 @@ export function languageForPath(pathname: string): SiteLanguage {
 }
 
 /** Cada página se identifica por su propia URL, nunca por la de inicio. */
-export function pageHead({ path, title, description, label, service, articleHeadline, pageType, lang = "es", home, alternates, keywords, portfolio }: PageSeo) {
+export function pageHead({ path, title, description, label, service, articleHeadline, pageType, lang = "es", home, alternates, keywords, portfolio, faq }: PageSeo) {
   const isHome = home ?? path === "/";
   const url = new URL(path, SITE_ORIGIN).href;
   const webpageId = `${url}#webpage`;
@@ -139,6 +141,19 @@ export function pageHead({ path, title, description, label, service, articleHead
         position: index + 1,
         name: item.name,
         url: new URL(item.url, SITE_ORIGIN).href,
+      })),
+    });
+  }
+
+  if (faq?.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      inLanguage: lang,
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
       })),
     });
   }

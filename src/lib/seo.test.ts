@@ -50,6 +50,18 @@ describe("Identidad de las páginas en buscadores", () => {
     expect(serialized).not.toContain("</script>");
     expect(JSON.parse(serialized)).toEqual(data);
   });
+  it("publica las preguntas frecuentes como FAQPage en los datos estructurados", () => {
+    const head = pageHead({
+      path: "/trace", title: "Trace", description: "Trazabilidad", label: "Trace",
+      faq: [{ question: "¿Qué etapas cubre?", answer: "Recepción, empaque, almacenamiento y despacho." }],
+    });
+    const data = JSON.parse(head.scripts[0]?.children ?? "{}") as { "@graph": Array<Record<string, unknown>> };
+    const faq = data["@graph"].find((entry) => entry["@type"] === "FAQPage");
+    expect(faq?.["mainEntity"]).toEqual([
+      { "@type": "Question", name: "¿Qué etapas cubre?", acceptedAnswer: { "@type": "Answer", text: "Recepción, empaque, almacenamiento y despacho." } },
+    ]);
+  });
+
   it("declara la portada en inglés con su propia dirección y su pareja en español", () => {
     const head = pageHead({ path: "/en", title: "Home", description: "English", label: "SoluzIA", lang: "en", home: true, alternates: { es: "/", en: "/en" } });
     expect(head.links[0]).toEqual({ rel: "canonical", href: "https://soluzia.com.co/en" });
