@@ -5,10 +5,14 @@
 //   recorriendo el HTML prerenderizado. Las rutas con staticData.sitemap:true son
 //   exactamente las que el crawler prerenderiza, y las excluidas (gpt,
 //   ia-agentica, inocuidad-alimentaria) quedan cubiertas client-side vía 404.html.
+//   Cada URL lleva <lastmod>: la fecha del último commit que toca su archivo de
+//   ruta y el HTML de contenido que importa (fallback: último commit del repo).
 // - 404.html: GitHub Pages lo sirve en cualquier ruta sin archivo estático; el SPA
 //   arranca allí y el router de TanStack resuelve la ruta client-side.
-import { copyFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { routeFileCandidates, contentFileFor, sitemapXML } from "./sitemap.mjs";
 
 const PUBLIC_DIR = ".output/public";
 // Debe coincidir con BASE_URL de src/routes/sitemap[.]xml.ts y con el CNAME.
@@ -28,17 +32,43 @@ async function prerenderedPaths(dir, prefix = "") {
   return paths.sort();
 }
 
-function sitemapXML(baseURL, paths) {
-  const escape = (value) =>
-    value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
-  const origin = new URL(baseURL);
-  const urls = [...new Set(paths.map((p) => new URL(p, origin).href))].sort();
-  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls
-    .map((href) => `<url><loc>${escape(href)}</loc></url>`)
-    .join("")}</urlset>`;
+/** Fecha (%cs) del último commit que toca los archivos; fallback: último commit del repo. */
+function lastmodFor(files) {
+  const log = (args) =>
+    execFileSync("git", ["log", "-1", "--format=%cs", ...args], { encoding: "utf8" }).trim();
+  try {
+    if (files.length > 0) {
+      const date = log(["--", ...files]);
+      if (date) return date;
+    }
+  } catch {
+    // Archivos sin historial: usar el fallback.
+  }
+  return log([]);
+}
+
+/** Archivos fuente de una ruta: su route file (el primer candidato que exista)
+ *  y el HTML de contenido que importa. */
+async function sourceFilesFor(prerenderedPath) {
+  const candidates = routeFileCandidates(prerenderedPath);
+  for (const routeFile of candidates) {
+    try {
+      const routeSource = await readFile(routeFile, "utf8");
+      const contentFile = contentFileFor(routeSource);
+      return contentFile ? [routeFile, contentFile] : [routeFile];
+    } catch {
+      // Probar el siguiente candidato (hoja vs. índice de directorio).
+    }
+  }
+  return candidates;
 }
 
 const paths = await prerenderedPaths(PUBLIC_DIR);
-await writeFile(join(PUBLIC_DIR, "sitemap.xml"), sitemapXML(BASE_URL, paths));
+const lastmodByPath = {};
+for (const path of paths) {
+  lastmodByPath[path] = await lastmodFor(await sourceFilesFor(path));
+}
+await writeFile(join(PUBLIC_DIR, "sitemap.xml"), sitemapXML(BASE_URL, paths, lastmodByPath));
 await copyFile(join(PUBLIC_DIR, "index.html"), join(PUBLIC_DIR, "404.html"));
-console.log(`[postbuild] sitemap.xml con ${paths.length} URLs y 404.html generados.`);
+const withLastmod = Object.values(lastmodByPath).filter(Boolean).length;
+console.log(`[postbuild] sitemap.xml con ${paths.length} URLs (${withLastmod} con lastmod) y 404.html generados.`);
