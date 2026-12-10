@@ -33,6 +33,33 @@ function loadHubspot(): Promise<void> {
   return hubspotPromise;
 }
 
+/** Widgets oficiales de X (líneas de tiempo incrustadas). */
+type XWindow = {
+  twttr?: {
+    widgets: {
+      createTimeline: (
+        source: Record<string, string>,
+        target: HTMLElement,
+        options?: Record<string, unknown>,
+      ) => Promise<HTMLElement | undefined>;
+    };
+  };
+};
+let xWidgetsPromise: Promise<void> | null = null;
+
+/** Inserta una sola vez el script oficial de widgets de X. */
+function loadXWidgets(): Promise<void> {
+  xWidgetsPromise ??= new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://platform.twitter.com/widgets.js";
+    s.charset = "utf-8";
+    s.onload = () => resolve();
+    s.onerror = () => { xWidgetsPromise = null; reject(new Error("X widgets no cargó")); };
+    document.head.appendChild(s);
+  });
+  return xWidgetsPromise;
+}
+
 export function SoluziaPage({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -74,6 +101,31 @@ export function SoluziaPage({ html }: { html: string }) {
         });
       });
     }
+
+    // Línea de tiempo de X (Twitter): mismo patrón que HubSpot; si el widget no
+    // carga (bloqueadores, cortes), queda visible la tarjeta con el enlace al perfil.
+    root.querySelectorAll<HTMLElement>("[data-x-timeline]").forEach((el) => {
+      if (el.dataset["loaded"]) return;
+      el.dataset["loaded"] = "1";
+      loadXWidgets()
+        .then(() => {
+          const widgets = (window as unknown as XWindow).twttr?.widgets;
+          if (!widgets) throw new Error("widgets.js no expuso twttr");
+          return widgets.createTimeline(
+            { sourceType: "profile", screenName: el.dataset["xScreenName"] ?? "soluzia_sas" },
+            el,
+            { height: 650, dnt: true, lang: el.dataset["xLocale"] ?? "es" },
+          );
+        })
+        .then((timeline) => {
+          if (!timeline) throw new Error("X no devolvió la línea de tiempo");
+          el.querySelectorAll<HTMLElement>(".x-fallback").forEach((f) => (f.style.display = "none"));
+        })
+        .catch(() => {
+          // Sin feed: la tarjeta de respaldo con el enlace al perfil sigue visible.
+          delete el.dataset["loaded"];
+        });
+    });
 
     // Desplazamiento al fragmento (#ancla) tras navegar
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
