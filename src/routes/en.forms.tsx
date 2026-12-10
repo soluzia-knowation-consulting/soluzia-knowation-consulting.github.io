@@ -12,6 +12,12 @@ export const Route = createFileRoute("/en/forms")({
     description: "Digitize scanned documents, photographs and PDFs with OCR + AI. SoluzIA Forms extracts information for your processes without manual transcription.",
     label: "SoluzIA Forms",
     lang: "en",
+    keywords: [
+      "document digitization", "OCR", "document management", "digitize documents",
+      "optical character recognition", "document data extraction",
+      "AI document processing", "digital archive", "scanned documents",
+      "intelligent document processing", "Colombia",
+    ],
     alternates: { es: "/forms", en: "/en/forms" },
     service: { name: "SoluzIA Forms", type: "Document digitization with optical character recognition" },
   }),

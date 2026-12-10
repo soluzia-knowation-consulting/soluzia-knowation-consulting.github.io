@@ -6,6 +6,11 @@ import html from "@/content/pages/Contacto.html?raw";
 
 const title = "Contacto y asesoría empresarial | SoluzIA";
 const description = "Converse con SoluzIA sobre trazabilidad de alimentos, FSMA 204, IoT, digitalización e inteligencia artificial. Solicite una sesión inicial.";
+const keywords = [
+  "consultoría cumplimiento FSMA", "asesoría trazabilidad de alimentos",
+  "consultoría FSMA 204", "software trazabilidad alimentos Colombia",
+  "contacto SoluzIA",
+];
 
 export const Route = createFileRoute("/contacto")({
   staticData: { sitemap: true },
@@ -15,6 +20,7 @@ export const Route = createFileRoute("/contacto")({
     title,
     description,
     label: "Contacto",
+    keywords,
     pageType: "ContactPage",
   }),
   component: ContactoPage,

@@ -12,6 +12,11 @@ export const Route = createFileRoute("/en/blog/traceability")({
     description: "How to connect the history of every lot, trace forward and backward, and organize food records with SoluzIA Trace.",
     label: "Lot-level food traceability",
     lang: "en",
+    keywords: [
+      "food traceability", "lot traceability", "traceability Colombia",
+      "trace forward and backward", "food export records",
+      "traceability software", "food safety records",
+    ],
     alternates: { es: "/blog/trazabilidad", en: "/en/blog/traceability" },
     articleHeadline: "Lot-level food traceability: how SoluzIA Trace connects the history of every lot",
   }),

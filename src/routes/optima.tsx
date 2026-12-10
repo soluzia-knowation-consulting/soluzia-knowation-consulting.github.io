@@ -6,6 +6,12 @@ import html from "@/content/pages/GPT.html?raw";
 
 const title = "Producción y trazabilidad de alimentos | SoluzIA Optima";
 const description = "Digitalice registros de producción, etiquetado y trazabilidad de alimentos desde la cosecha y transformación hasta la distribución con SoluzIA Optima.";
+const keywords = [
+  "software agro", "tecnología agro", "software para agroindustria",
+  "software de producción de alimentos", "trazabilidad desde la cosecha",
+  "etiquetado de alimentos", "registros de producción", "planta de producción",
+  "agroindustria", "Colombia",
+];
 
 export const Route = createFileRoute("/optima")({
   staticData: { sitemap: true },
@@ -14,6 +20,7 @@ export const Route = createFileRoute("/optima")({
     alternates: { es: "/optima", en: "/en/optima" },
     title,
     description,
+    keywords,
     label: "SoluzIA Optima",
     service: { name: "SoluzIA Optima", type: "Gestión de producción y trazabilidad de alimentos" },
   }),

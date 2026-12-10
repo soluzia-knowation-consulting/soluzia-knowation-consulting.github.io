@@ -12,6 +12,8 @@ const keywords = [
   "digitalización de documentos", "OCR", "gestión de flotas", "monitoreo IoT",
   "agentes de IA", "inteligencia artificial", "transformación digital",
   "industria alimentaria", "software para empresas", "Colombia", "Estados Unidos",
+  "agritech", "agritech Colombia", "tecnología agro", "software agro",
+  "agroindustria", "tecnología para la industria de alimentos",
 ];
 const portfolio = [
   { name: "SoluzIA Trace — Software de trazabilidad de alimentos", url: "/trace" },

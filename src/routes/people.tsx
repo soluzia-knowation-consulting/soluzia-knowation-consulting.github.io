@@ -5,7 +5,13 @@ import { SoluziaPage } from "@/components/SoluziaPage";
 import html from "@/content/pages/People.html?raw";
 
 const title = "Gestión de recursos humanos y turnos | SoluzIA People";
-const description = "Conecte turnos, marcaciones y gestión de recursos humanos con su operación. SoluzIA People organiza la información de su personal y jornada.";
+const description = "Conecte turnos rotativos, marcaciones de asistencia y evaluación del desempeño de su planta de personal con la operación. SoluzIA People.";
+const keywords = [
+  "gestión de recursos humanos", "turnos", "turnos rotativos", "programación de turnos",
+  "control de asistencia", "marcaciones", "nómina", "planta de personal",
+  "evaluación del desempeño", "gestión del desempeño", "recursos humanos Colombia",
+  "software de recursos humanos", "gestión de personal", "jornadas laborales",
+];
 
 export const Route = createFileRoute("/people")({
   staticData: { sitemap: true },
@@ -14,6 +20,7 @@ export const Route = createFileRoute("/people")({
     alternates: { es: "/people", en: "/en/people" },
     title,
     description,
+    keywords,
     label: "SoluzIA People",
     service: { name: "SoluzIA People", type: "Gestión de recursos humanos y turnos" },
   }),

@@ -4,13 +4,18 @@ import { pageHead } from "@/lib/seo";
 import { SoluziaPage } from "@/components/SoluziaPage";
 import html from "@/content/pages/FSMA.html?raw";
 
-const title = "Consultoría FSMA 204 e Inocuidad | SoluzIA FoodAssure";
-const description = "Prepárese para la regla FSMA 204 de la FDA: diagnóstico, mapa CTE/KDE, plan de trazabilidad y simulacro de respuesta en 24 horas para exportar a EE. UU.";
+const title = "Cumplimiento FSMA 204 y normas FDA | SoluzIA FoodAssure";
+const description = "Consultoría para cumplir la regla FSMA 204 de la FDA: diagnóstico, mapa CTE/KDE, plan de trazabilidad y simulacro de 24 horas para exportar a EE. UU.";
 const keywords = [
   "FSMA 204", "regla FSMA 204", "FDA", "inocuidad alimentaria", "trazabilidad alimentaria",
   "plan de trazabilidad", "CTE", "KDE", "exportar alimentos a Estados Unidos",
   "consultoría FSMA 204 Colombia", "Food Traceability List", "respuesta en 24 horas",
   "empresas exportadoras de alimentos", "Colombia",
+  "cumplimiento FSMA", "cumplimiento FSMA 204", "cumplimiento normas FDA",
+  "aseguramiento FSMA", "aseguramiento FDA", "aseguramiento FSMA 204",
+  "consultoría para cumplimiento FSMA", "consultoría para cumplimiento FSMA 204",
+  "normas FSMA", "normas FDA", "exportaciones de alimentos", "exportar alimentos",
+  "inocuidad alimentaria Colombia",
 ];
 const faq = [
   {

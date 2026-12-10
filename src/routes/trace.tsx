@@ -11,6 +11,8 @@ const keywords = [
   "código QR de trazabilidad", "rastreo hacia atrás y adelante", "FSMA 204",
   "exportadores de alimentos", "trazabilidad para exportación", "software de trazabilidad Colombia",
   "recepción empaque almacenamiento despacho", "registros por lote", "Colombia",
+  "trazabilidad Colombia", "trazabilidad alimentaria", "trazabilidad de alimentos Colombia",
+  "piscicultura", "trazabilidad piscícola", "acuicultura",
 ];
 const faq = [
   {

@@ -4,13 +4,16 @@ import { pageHead } from "@/lib/seo";
 import { SoluziaPage } from "@/components/SoluziaPage";
 import html from "@/content/pages/en/FSMA.html?raw";
 
-const title = "FSMA 204 Advisory & Food Safety | SoluzIA FoodAssure";
-const description = "Prepare for the FDA FSMA 204 rule: gap assessment, CTE/KDE traceability map, roadmap, and 24-hour mock drill for food exports to the U.S.";
+const title = "FSMA 204 Compliance & FDA Food Safety | SoluzIA FoodAssure";
+const description = "Advisory to comply with the FDA FSMA 204 rule: gap assessment, CTE/KDE traceability map, roadmap, and 24-hour mock drill for food exports to the U.S.";
 const keywords = [
   "FSMA 204", "FSMA 204 rule", "FDA", "food safety", "food traceability",
   "traceability plan", "CTE", "KDE", "food exports to the United States",
   "FSMA 204 consulting", "Food Traceability List", "24-hour response",
   "food exporters", "Colombia",
+  "FDA compliance", "FSMA compliance", "FSMA 204 compliance", "FSMA regulations",
+  "FDA regulations", "food safety assurance", "FSMA 204 assurance",
+  "food exports", "exporting food to the United States", "food safety consulting",
 ];
 const faq = [
   {

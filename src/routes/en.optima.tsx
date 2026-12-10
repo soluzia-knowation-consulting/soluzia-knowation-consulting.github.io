@@ -12,6 +12,11 @@ export const Route = createFileRoute("/en/optima")({
     description: "Digitize production records, labeling and food traceability from harvest and processing through to distribution with SoluzIA Optima.",
     label: "SoluzIA Optima",
     lang: "en",
+    keywords: [
+      "agribusiness software", "agriculture technology", "food production software",
+      "harvest traceability", "food labeling", "production records",
+      "food processing plant", "food manufacturing software", "Colombia",
+    ],
     alternates: { es: "/optima", en: "/en/optima" },
     service: { name: "SoluzIA Optima", type: "Food production and traceability management" },
   }),

@@ -12,6 +12,11 @@ export const Route = createFileRoute("/en/contact")({
     description: "Talk with SoluzIA about food traceability, FSMA 204, IoT, digitization and artificial intelligence. Request an initial consultation.",
     label: "Contact",
     lang: "en",
+    keywords: [
+      "FSMA compliance consulting", "food traceability advisory",
+      "FSMA 204 consulting", "food traceability software Colombia",
+      "contact SoluzIA",
+    ],
     alternates: { es: "/contacto", en: "/en/contact" },
     pageType: "ContactPage",
   }),

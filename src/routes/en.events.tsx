@@ -12,6 +12,10 @@ export const Route = createFileRoute("/en/events")({
     description: "Watch the FSMA 204 webinar recordings and explore food traceability guides for companies exporting to the United States.",
     label: "Events & Blog",
     lang: "en",
+    keywords: [
+      "FSMA 204 webinar", "food traceability webinar", "FSMA regulations",
+      "FSMA 204 guide", "food traceability", "food exports to the United States",
+    ],
     alternates: { es: "/eventos", en: "/en/events" },
     pageType: "CollectionPage",
   }),
