@@ -37,11 +37,8 @@ function loadHubspot(): Promise<void> {
 type XWindow = {
   twttr?: {
     widgets: {
-      createTimeline: (
-        source: Record<string, string>,
-        target: HTMLElement,
-        options?: Record<string, unknown>,
-      ) => Promise<HTMLElement | undefined>;
+      /** Reemplaza los anclas .twitter-timeline del subárbol dado por el feed incrustado. */
+      load: (target?: HTMLElement) => void;
     };
   };
 };
@@ -102,28 +99,40 @@ export function SoluziaPage({ html }: { html: string }) {
       });
     }
 
-    // Línea de tiempo de X (Twitter): mismo patrón que HubSpot; si el widget no
-    // carga (bloqueadores, cortes), queda visible la tarjeta con el enlace al perfil.
+    // Línea de tiempo de X (Twitter): cargamos widgets.js una vez y le pedimos que
+    // convierta el ancla .twitter-timeline en el feed incrustado. El ancla es el código
+    // canónico del generador oficial de X; si el iframe no aparece en 12 segundos
+    // (bloqueadores, cortes de X), se muestra la tarjeta de respaldo con el enlace al perfil.
     root.querySelectorAll<HTMLElement>("[data-x-timeline]").forEach((el) => {
       if (el.dataset["loaded"]) return;
       el.dataset["loaded"] = "1";
+      const showFallback = () => el.querySelectorAll<HTMLElement>(".x-fallback").forEach((f) => (f.style.display = "flex"));
       loadXWidgets()
         .then(() => {
           const widgets = (window as unknown as XWindow).twttr?.widgets;
           if (!widgets) throw new Error("widgets.js no expuso twttr");
-          return widgets.createTimeline(
-            { sourceType: "profile", screenName: el.dataset["xScreenName"] ?? "soluzia_sas" },
-            el,
-            { height: 650, dnt: true, lang: el.dataset["xLocale"] ?? "es" },
-          );
+          widgets.load(el);
+          return new Promise<void>((resolve, reject) => {
+            const started = Date.now();
+            const poll = window.setInterval(() => {
+              if (el.querySelector("iframe")) {
+                window.clearInterval(poll);
+                resolve();
+              } else if (Date.now() - started > 12000) {
+                window.clearInterval(poll);
+                reject(new Error("X no incrustó la línea de tiempo"));
+              }
+            }, 400);
+            cleanups.push(() => window.clearInterval(poll));
+          });
         })
-        .then((timeline) => {
-          if (!timeline) throw new Error("X no devolvió la línea de tiempo");
+        .then(() => {
           el.querySelectorAll<HTMLElement>(".x-fallback").forEach((f) => (f.style.display = "none"));
         })
         .catch(() => {
-          // Sin feed: la tarjeta de respaldo con el enlace al perfil sigue visible.
+          // Sin feed: la tarjeta de respaldo con el enlace al perfil queda visible.
           delete el.dataset["loaded"];
+          showFallback();
         });
     });
 
