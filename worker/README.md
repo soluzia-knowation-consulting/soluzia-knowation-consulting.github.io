@@ -35,10 +35,15 @@ en GitHub Pages; el Worker vive en un subdominio propio con dominio personalizad
 
 ## Opcionales
 
-- **Notificaciones por correo** (recomendado para no perder leads): crea cuenta gratis en
-  [resend.com](https://resend.com) (3.000 correos/mes), verifica el dominio soluzia.com.co y:
-  `npx wrangler secret put RESEND_API_KEY`. Cada envío notifica a `NOTIFY_TO`
-  (`federico.urzola@soluzia.co`, configurable en `wrangler.toml`).
+- **Notificaciones por correo a varios destinatarios** (recomendado para no perder leads):
+  cada envío notifica a los correos de `NOTIFY_TO` (`federico.urzola@soluzia.co,jose.rosales@soluzia.co`,
+  configurable en `wrangler.toml`, separados por coma) con un resumen de todos los datos:
+  nombre, correo, teléfono, empresa, país, idioma, fecha de recepción y el mensaje.
+  Pasos: crea cuenta gratis en [resend.com](https://resend.com) (3.000 correos/mes) →
+  *Domains* → **Add domain**: `soluzia.com.co` → agrega los registros SPF/DKIM que indica
+  en el DNS de Cloudflare (la zona ya está allí) → *Verify* → crea una **API key** →
+  `npx wrangler secret put RESEND_API_KEY` (desde la carpeta `worker/`).
+  Con el dominio verificado, el remitente es `notificaciones@soluzia.co` (`NOTIFY_FROM`).
 
 - **Turnstile anti-spam** (además del honeypot y el límite por IP que ya trae):
   dashboard → *Turnstile` → widget para `soluzia.com.co` → copia la *secret key* →

@@ -3,9 +3,12 @@ main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
 # Origen permitido (CORS): el sitio público.
+# Destinatarios del correo de notificación (separados por coma).
 [vars]
 ALLOWED_ORIGIN = "https://soluzia.com.co"
-NOTIFY_TO = "federico.urzola@soluzia.co"
+NOTIFY_TO = "federico.urzola@soluzia.co,jose.rosales@soluzia.co"
+# Remitente del correo. Con el dominio soluzia.com.co verificado en Resend:
+NOTIFY_FROM = "Formulario SoluzIA <notificaciones@soluzia.co>"
 
 # Base de datos D1 que persiste los envíos.
 # Reemplaza database_id por el ID que te da Cloudflare al crear la base (worker/README.md, paso 1).

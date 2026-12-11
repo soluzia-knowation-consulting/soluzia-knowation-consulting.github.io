@@ -95,16 +95,35 @@ export default {
       )
       .run();
 
-    // Notificación opcional por correo (Resend). Sin la secreta configurada, solo persiste.
-    if (env.RESEND_API_KEY && env.NOTIFY_TO) {
+    // Notificación por correo a los destinatarios configurados (Resend).
+    // NOTIFY_TO admite varios destinatarios separados por coma.
+    const recipients = String(env.NOTIFY_TO ?? "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (env.RESEND_API_KEY && recipients.length) {
+      const summary = [
+        "Nuevo mensaje desde el formulario de contacto de soluzia.com.co",
+        "",
+        `Nombre:    ${name}`,
+        `Correo:    ${email}`,
+        `Teléfono:  ${phone || "(no indicado)"}`,
+        `Empresa:   ${company || "(no indicada)"}`,
+        `País:      ${country || "(no indicado)"}`,
+        `Idioma:    ${locale || "(n/d)"}`,
+        `Recibido:  ${new Date().toISOString()}`,
+        "",
+        "Mensaje:",
+        message,
+      ].join("\n");
       await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: "SoluzIA Web <onboarding@resend.dev>",
-          to: [env.NOTIFY_TO],
-          subject: `Nuevo contacto de ${name} (${email})`,
-          text: `Nombre: ${name}\nCorreo: ${email}\nTeléfono: ${phone}\nEmpresa: ${company}\nPaís: ${country}\n\n${message}`,
+          from: env.NOTIFY_FROM ?? "SoluzIA Web <onboarding@resend.dev>",
+          to: recipients,
+          subject: `Nuevo contacto de ${name} (${email}) — soluzia.com.co`,
+          text: summary,
         }),
       }).catch(() => {});
     }
