@@ -16,7 +16,7 @@ function documentFor(html: string) {
 
 describe("Orden de las soluciones", () => {
   it("mantiene las siete soluciones en el orden solicitado en todos los menús", () => {
-    expect(Object.keys(pages).length).toBe(28);
+    expect(Object.keys(pages).length).toBe(30);
     for (const [path, html] of Object.entries(pages)) {
       const links = documentFor(html).querySelectorAll(".nav-drop a");
       // Todas las soluciones en inglés conservan el idioma al navegar.
