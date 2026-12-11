@@ -2,6 +2,10 @@ name = "soluzia-contacto"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
+# Dominio propio del worker: wrangler lo crea automáticamente al desplegar
+# (solo el subdominio api; los registros del sitio hacia GitHub Pages no se tocan).
+routes = [{ pattern = "api.soluzia.com.co", custom_domain = true }]
+
 # Origen permitido (CORS): el sitio público.
 # Destinatarios del correo de notificación (separados por coma).
 [vars]
@@ -15,13 +19,9 @@ NOTIFY_FROM = "Formulario SoluzIA <notificaciones@soluzia.co>"
 [[d1_databases]]
 binding = "DB"
 database_name = "soluzia-contacto"
-database_id = "REEMPLAZAR_POR_EL_ID_DE_TU_BASE_D1"
+database_id = "2a0777df-5461-4b8d-bb54-84e963a2370c"
 
 # Secretos opcionales (no van en este archivo):
 #   npx wrangler secret put TURNSTILE_SECRET   -> activa la verificación con Turnstile
 #   npx wrangler secret put RESEND_API_KEY     -> activa notificaciones por correo
-#
-# Dominio propio del Worker (se configura en el dashboard, no aquí):
-#   Workers y Pages -> soluzia-contacto -> Settings -> Domains & Routes -> Add -> Custom domain: api.soluzia.com.co
-# Cloudflare crea solo el registro DNS de ese subdominio; los registros del sitio
-# (que apuntan a GitHub Pages) no se tocan.
+
