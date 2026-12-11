@@ -22,7 +22,22 @@
 <p class="eyebrow">Contacto</p>
 <h1 id="Contacto--contact-title">Contacto y asesoría empresarial con SoluzIA</h1>
 <p>Cuéntenos qué necesita resolver y cuál solución le interesa. Una sesión inicial permite identificar el reto y proponer un siguiente paso concreto.</p>
-<div class="hubspot-form" data-hubspot-form="95e95af8-e477-40a6-9ffb-8f44674ab93e" id="hubspot-contact-form"></div>
+<form class="contact-form" data-contact-form data-endpoint="https://api.soluzia.com.co/contacto" data-success="¡Gracias! Su mensaje quedó registrado y le responderemos pronto." data-failure="No pudimos enviar su mensaje en este momento. Escríbanos a federico.urzola@soluzia.co y con gusto le atendemos.">
+<label>Nombre completo<input name="name" required autocomplete="name" maxlength="120"/></label>
+<div class="form-row">
+<label>Correo electrónico<input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="160"/></label>
+<label>Teléfono<input name="phone" autocomplete="tel" inputmode="tel" maxlength="40"/></label>
+</div>
+<div class="form-row">
+<label>Empresa<input name="company" autocomplete="organization" maxlength="120"/></label>
+<label>País<input name="country" autocomplete="country-name" maxlength="60"/></label>
+</div>
+<label>Cuéntenos qué necesita resolver y cuál solución le interesa<textarea name="message" required rows="4" maxlength="4000"></textarea></label>
+<input aria-hidden="true" autocomplete="off" name="website" tabindex="-1" style="position: absolute; left: -9999px"/>
+<button class="button" type="submit">Enviar mensaje</button>
+<p class="form-status" data-contact-status role="status"></p>
+<p class="form-note">Sus datos se envían mediante nuestro servicio api.soluzia.com.co y se almacenan en la base de datos de SoluzIA solo para responder su solicitud; vea la <a href="/política-de-tratamiento-de-datos" style="color: var(--blue); font-weight: 700">política de tratamiento de datos</a>.</p>
+</form>
 <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px 24px; font-size: 16px">
 <div style="display: flex; flex-direction: column; gap: 2px"><div style="font-family: 'Montserrat', Arial, sans-serif; font-size: 18px; font-weight: 800; color: var(--navy)">Federico Urzola</div><div style="color: var(--body-strong); font-weight: 600">Consultor de Trazabilidad y Cumplimiento</div><div style="color: var(--muted)">BDM | SoluzIA Knowation Consulting</div><div style="display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin-top: 6px"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Bogotá - Colombia</div><div class="contact-location">Lubbock, Texas, Estados Unidos</div></div>
 <div style="display: flex; flex-direction: column; gap: 6px">

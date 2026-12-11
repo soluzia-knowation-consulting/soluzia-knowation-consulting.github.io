@@ -15,25 +15,6 @@ import { countdownTo } from "@/lib/countdown";
 /** Fecha de cumplimiento de la regla FSMA 204 de la FDA. */
 const FSMA_DEADLINE = new Date(2028, 6, 20);
 
-/** Cuenta de HubSpot que recibe las solicitudes de contacto. */
-const HUBSPOT_PORTAL_ID = "49621103";
-type HubspotWindow = { hbspt?: { forms: { create: (o: Record<string, string>) => void } } };
-let hubspotPromise: Promise<void> | null = null;
-
-/** Inserta una sola vez el script de formularios de HubSpot. */
-function loadHubspot(): Promise<void> {
-  hubspotPromise ??= new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://js.hsforms.net/forms/embed/v2.js";
-    s.charset = "utf-8";
-    s.onload = () => resolve();
-    s.onerror = () => { hubspotPromise = null; reject(new Error("HubSpot no cargó")); };
-    document.head.appendChild(s);
-  });
-  return hubspotPromise;
-}
-
-/** Widgets oficiales de X (líneas de tiempo incrustadas). */
 export function SoluziaPage({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -58,23 +39,42 @@ export function SoluziaPage({ html }: { html: string }) {
       cleanups.push(() => sel.removeEventListener("change", onChange));
     });
 
-    // Formularios HubSpot: los <script> dentro de innerHTML no se ejecutan, así que
-    // cargamos el script oficial una vez y creamos cada formulario en su contenedor.
-    const hubspotTargets = root.querySelectorAll<HTMLElement>("[data-hubspot-form]");
-    if (hubspotTargets.length) {
-      loadHubspot().then(() => {
-        hubspotTargets.forEach((el) => {
-          if (el.dataset["loaded"]) return;
-          el.dataset["loaded"] = "1";
-          (window as unknown as HubspotWindow).hbspt?.forms.create({
-            portalId: HUBSPOT_PORTAL_ID,
-            formId: el.dataset["hubspotForm"] ?? "",
-            region: "na1",
-            target: `#${el.id}`,
+    // Formulario de contacto con persistencia propia (Cloudflare Worker + D1):
+    // el HTML estático no ejecuta <script>, así que enviamos con fetch y
+    // mostramos el resultado en línea, sin recargar la página.
+    root.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form) => {
+      if (form.dataset["loaded"]) return;
+      form.dataset["loaded"] = "1";
+      const status = form.querySelector<HTMLElement>("[data-contact-status]");
+      const show = (text: string, ok: boolean) => {
+        if (!status) return;
+        status.textContent = text;
+        status.style.color = ok ? "" : "#b45309";
+        status.style.display = "block";
+      };
+      const onSubmit = async (event: SubmitEvent) => {
+        event.preventDefault();
+        const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        button?.setAttribute("disabled", "");
+        const data = Object.fromEntries(new FormData(form).entries());
+        try {
+          const response = await fetch(form.dataset["endpoint"] ?? "", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...data, locale: document.documentElement.lang || "es" }),
           });
-        });
-      });
-    }
+          if (!response.ok) throw new Error(String(response.status));
+          show(form.dataset["success"] ?? "¡Gracias!", true);
+          form.reset();
+        } catch {
+          show(form.dataset["failure"] ?? "No se pudo enviar el mensaje.", false);
+        } finally {
+          button?.removeAttribute("disabled");
+        }
+      };
+      form.addEventListener("submit", onSubmit);
+      cleanups.push(() => form.removeEventListener("submit", onSubmit));
+    });
 
     // Desplazamiento al fragmento (#ancla) tras navegar
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

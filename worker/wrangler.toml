@@ -1,0 +1,24 @@
+name = "soluzia-contacto"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Origen permitido (CORS): el sitio público.
+[vars]
+ALLOWED_ORIGIN = "https://soluzia.com.co"
+NOTIFY_TO = "federico.urzola@soluzia.co"
+
+# Base de datos D1 que persiste los envíos.
+# Reemplaza database_id por el ID que te da Cloudflare al crear la base (worker/README.md, paso 1).
+[[d1_databases]]
+binding = "DB"
+database_name = "soluzia-contacto"
+database_id = "REEMPLAZAR_POR_EL_ID_DE_TU_BASE_D1"
+
+# Secretos opcionales (no van en este archivo):
+#   npx wrangler secret put TURNSTILE_SECRET   -> activa la verificación con Turnstile
+#   npx wrangler secret put RESEND_API_KEY     -> activa notificaciones por correo
+#
+# Dominio propio del Worker (se configura en el dashboard, no aquí):
+#   Workers y Pages -> soluzia-contacto -> Settings -> Domains & Routes -> Add -> Custom domain: api.soluzia.com.co
+# Cloudflare crea solo el registro DNS de ese subdominio; los registros del sitio
+# (que apuntan a GitHub Pages) no se tocan.
