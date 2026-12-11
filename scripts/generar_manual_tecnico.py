@@ -274,13 +274,15 @@ def build():
     step(pdf, 3, "El Worker VERIFICA que la peticion venga de soluzia.com.co (no de otro sitio).")
     step(pdf, 4, "El Worker revisa la trampa anti-spam (un campo oculto llamado 'website' que los bots rellenan).")
     step(pdf, 5, "El Worker limita a 5 envios por hora desde la misma direccion IP (contra abuso).")
-    step(pdf, 6, "Valida los campos obligatorios y guarda el mensaje en la base de datos D1, con la "
-                 "hora de Colombia (columna created_at_co).")
+    step(pdf, 6, "Valida los campos, que el cliente haya aceptado la politica de datos (check "
+                 "obligatorio) y guarda todo en la base de datos D1: mensaje, soluciones de "
+                 "interes, consentimientos y la hora de Colombia (created_at_co).")
     step(pdf, 7, "Llama a Resend, que envia el correo con el resumen a Federico y Jose (buzones Zoho).")
     step(pdf, 8, "El visitante ve el mensaje de confirmacion en la pagina. Todo tarda 1 o 2 segundos.")
     p(pdf,
       "Medidas de seguridad activas: verificacion de origen (CORS), trampa honeypot, limite por IP, "
-      "longitud maxima de los campos y guardado de IP/navegador para prevenir abusos. Existe ademas "
+      "longitud maxima de los campos, consentimiento obligatorio de la Ley 1581 de 2012 y guardado "
+      "de IP/navegador para prevenir abusos. Existe ademas "
       "una verificacion humana opcional (Turnstile de Cloudflare) que se activa con el secreto "
       "TURNSTILE_SECRET si algun dia aparece spam.")
 

@@ -159,6 +159,9 @@ def build():
         ("country", "País (si lo dio)."),
         ("message", "El mensaje completo que escribió."),
         ("locale", "Idioma en que estaba la página: es = español, en = inglés."),
+        ("products", "Soluciones que le interesaron al cliente (selección múltiple)."),
+        ("consent", "Aceptó la política de datos (1 = sí). Es obligatorio en el formulario."),
+        ("marketing_optin", "Aceptó recibir comunicaciones comerciales (1 = sí)."),
         ("ip / user_agent", "Datos técnicos anti-spam. Puedes ignorarlos."),
     ]
     pdf.set_font("Helvetica", "B", 10.5)
@@ -238,6 +241,22 @@ def build():
          "WHERE created_at_co LIKE '2026-12%'\n"
          "ORDER BY id DESC;",
          "Cambia 2026-12 por el año y mes que quieras revisar.")
+
+    h2(pdf, "4.9  Contactos interesados en una solución específica")
+    code(pdf,
+         "SELECT name, email, message, created_at_co\n"
+         "FROM submissions\n"
+         "WHERE products LIKE '%Trace%'\n"
+         "ORDER BY id DESC;",
+         "Cambia Trace por la solución buscada (Trace, FoodAssure, IoT, People, Agentic, Optima, Forms).")
+
+    h2(pdf, "4.10  Clientes que aceptaron recibir comunicaciones comerciales")
+    code(pdf,
+         "SELECT name, email, created_at_co\n"
+         "FROM submissions\n"
+         "WHERE marketing_optin = 1\n"
+         "ORDER BY id DESC;",
+         "Lista para envíos comerciales: quienes marcaron el check opcional (1 = aceptó).")
 
     pdf.add_page()
     h1(pdf, "5. Cómo exportar a Excel")
