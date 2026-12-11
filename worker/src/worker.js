@@ -53,6 +53,15 @@ export default {
     const message = String(body.message ?? "").trim();
     const locale = String(body.locale ?? "").slice(0, 5);
 
+    // Soluciones de interés y consentimientos de la política de datos.
+    const products = String(body.products ?? "").trim().slice(0, 400);
+    const isTrue = (v) => v === true || v === "true" || v === "on" || v === 1 || v === "1";
+    const consent = isTrue(body.consent);
+    const marketingOptin = isTrue(body.marketing_optin);
+
+    // El consentimiento de la política de tratamiento de datos es obligatorio.
+    if (!consent) return json({ error: "consent_required" }, allowed, 400);
+
     if (!name || !email || !EMAIL_RE.test(email) || !message) {
       return json({ error: "missing_fields" }, allowed, 400);
     }
@@ -86,7 +95,7 @@ export default {
       .replace("T", " ");
 
     await env.DB.prepare(
-      "INSERT INTO submissions (name, email, phone, company, country, message, locale, ip, user_agent, created_at_co) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO submissions (name, email, phone, company, country, message, locale, ip, user_agent, created_at_co, products, consent, marketing_optin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     )
       .bind(
         name.slice(0, 120),
@@ -98,7 +107,10 @@ export default {
         locale,
         ip,
         (request.headers.get("User-Agent") ?? "").slice(0, 250),
-        nowCO
+        nowCO,
+        products,
+        consent ? 1 : 0,
+        marketingOptin ? 1 : 0
       )
       .run();
 
@@ -118,6 +130,9 @@ export default {
         `Empresa:   ${company || "(no indicada)"}`,
         `País:      ${country || "(no indicado)"}`,
         `Idioma:    ${locale || "(n/d)"}`,
+        `Soluciones: ${products || "(no indicadas)"}`,
+        `Consentimiento: ${consent ? "Aceptado" : "NO"}`,
+        `Com. comerciales: ${marketingOptin ? "Acepta" : "No"}`,
         `Recibido:  ${new Date().toISOString()}`,
         "",
         "Mensaje:",

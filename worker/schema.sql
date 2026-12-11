@@ -14,7 +14,10 @@ CREATE TABLE IF NOT EXISTS submissions (
   locale TEXT,
   ip TEXT,
   user_agent TEXT,
-  created_at_co TEXT
+  created_at_co TEXT,
+  products TEXT,
+  consent INTEGER,
+  marketing_optin INTEGER
 );
 
 CREATE INDEX IF NOT EXISTS idx_submissions_created ON submissions(created_at DESC);

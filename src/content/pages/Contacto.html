@@ -33,6 +33,20 @@
 <label>País<input name="country" autocomplete="country-name" maxlength="60"/></label>
 </div>
 <label>Cuéntenos qué necesita resolver y cuál solución le interesa<textarea name="message" required rows="4" maxlength="4000"></textarea></label>
+<fieldset class="form-checks">
+<legend>Soluciones de su interés (puede elegir varias)</legend>
+<label><input type="checkbox" name="products" value="SoluzIA Trace"/>SoluzIA Trace</label>
+<label><input type="checkbox" name="products" value="SoluzIA FoodAssure"/>SoluzIA FoodAssure</label>
+<label><input type="checkbox" name="products" value="SoluzIA IoT"/>SoluzIA IoT</label>
+<label><input type="checkbox" name="products" value="SoluzIA People"/>SoluzIA People</label>
+<label><input type="checkbox" name="products" value="SoluzIA Agentic"/>SoluzIA Agentic</label>
+<label><input type="checkbox" name="products" value="SoluzIA Optima"/>SoluzIA Optima</label>
+<label><input type="checkbox" name="products" value="SoluzIA Forms"/>SoluzIA Forms</label>
+</fieldset>
+<div class="form-consent">
+<label class="consent-required"><input type="checkbox" name="consent" required/>Acepto que Soluzia Knowation Consulting S.A.S, identificada con NIT 901.915.712, almacene y trate mis datos personales conforme a la Ley 1581 de 2012, el Decreto 1377 de 2013 y la <a href="/política-de-tratamiento-de-datos" style="color: var(--blue); font-weight: 700">política de tratamiento de datos</a>. Podré revocar esta autorización en cualquier momento.</label>
+<label><input type="checkbox" name="marketing_optin"/>Acepto recibir otras comunicaciones comerciales o informativas de soluzia.co o soluzia.com.co.</label>
+</div>
 <input aria-hidden="true" autocomplete="off" name="website" tabindex="-1" style="position: absolute; left: -9999px"/>
 <button class="button" type="submit">Enviar mensaje</button>
 <p class="form-status" data-contact-status role="status"></p>

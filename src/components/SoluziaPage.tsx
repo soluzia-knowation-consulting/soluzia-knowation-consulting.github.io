@@ -57,11 +57,26 @@ export function SoluziaPage({ html }: { html: string }) {
         const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
         button?.setAttribute("disabled", "");
         const data = Object.fromEntries(new FormData(form).entries());
+        // Selección múltiple de soluciones y consentimientos (checkboxes).
+        const products = Array.from(
+          form.querySelectorAll<HTMLInputElement>('input[name="products"]:checked'),
+        )
+          .map((el) => el.value)
+          .join(", ");
+        const consent = form.querySelector<HTMLInputElement>('input[name="consent"]')?.checked ?? false;
+        const marketingOptin =
+          form.querySelector<HTMLInputElement>('input[name="marketing_optin"]')?.checked ?? false;
         try {
           const response = await fetch(form.dataset["endpoint"] ?? "", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...data, locale: document.documentElement.lang || "es" }),
+            body: JSON.stringify({
+              ...data,
+              products,
+              consent,
+              marketing_optin: marketingOptin,
+              locale: document.documentElement.lang || "es",
+            }),
           });
           if (!response.ok) throw new Error(String(response.status));
           show(form.dataset["success"] ?? "¡Gracias!", true);

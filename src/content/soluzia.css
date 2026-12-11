@@ -150,3 +150,12 @@ h1,h2,h3,h4{letter-spacing:0!important}
 .lang-switch .lang-option{color:var(--body-strong)}
 .lang-switch .lang-option:hover{background:var(--pale2)}
 .lang-switch .lang-option:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* Seleccion multiple de soluciones y consentimiento del formulario de contacto */
+.form-checks legend{padding:0;font-size:13px;font-weight:800;color:#33405b}
+.form-checks{border:0;margin:0;padding:0}
+.form-checks>label{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;color:#33405b}
+.form-checks>label input,.form-consent label input,.form-consent .consent-required input{width:auto;min-height:0;accent-color:var(--blue)}
+.form-consent{display:grid;gap:10px;font-size:13px;color:var(--muted)}
+.form-consent>label{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:#56647f;line-height:1.55}
+.form-consent .consent-required{font-weight:700;color:#33405b}
+.form-consent .consent-required input{margin-top:2px;flex:0 0 auto}

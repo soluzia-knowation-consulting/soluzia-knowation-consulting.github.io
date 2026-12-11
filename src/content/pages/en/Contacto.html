@@ -33,6 +33,20 @@
 <label>Country<input name="country" autocomplete="country-name" maxlength="60"/></label>
 </div>
 <label>Tell us what you need to solve and which solution interests you<textarea name="message" required rows="4" maxlength="4000"></textarea></label>
+<fieldset class="form-checks">
+<legend>Solutions of interest (choose one or more)</legend>
+<label><input type="checkbox" name="products" value="SoluzIA Trace"/>SoluzIA Trace</label>
+<label><input type="checkbox" name="products" value="SoluzIA FoodAssure"/>SoluzIA FoodAssure</label>
+<label><input type="checkbox" name="products" value="SoluzIA IoT"/>SoluzIA IoT</label>
+<label><input type="checkbox" name="products" value="SoluzIA People"/>SoluzIA People</label>
+<label><input type="checkbox" name="products" value="SoluzIA Agentic"/>SoluzIA Agentic</label>
+<label><input type="checkbox" name="products" value="SoluzIA Optima"/>SoluzIA Optima</label>
+<label><input type="checkbox" name="products" value="SoluzIA Forms"/>SoluzIA Forms</label>
+</fieldset>
+<div class="form-consent">
+<label class="consent-required"><input type="checkbox" name="consent" required/>I agree that Soluzia Knowation Consulting S.A.S (NIT 901.915.712) may store and process my personal data under Colombia's Law 1581 of 2012 and Decree 1377 of 2013, as described in the <a href="/en/privacy-policy" style="color: var(--blue); font-weight: 700">privacy policy</a>. I may revoke this authorization at any time.</label>
+<label><input type="checkbox" name="marketing_optin"/>I agree to receive other commercial or informational communications from soluzia.co or soluzia.com.co.</label>
+</div>
 <input aria-hidden="true" autocomplete="off" name="website" tabindex="-1" style="position: absolute; left: -9999px"/>
 <button class="button" type="submit">Send message</button>
 <p class="form-status" data-contact-status role="status"></p>
