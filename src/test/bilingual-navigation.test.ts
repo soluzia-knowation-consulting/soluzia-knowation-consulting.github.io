@@ -17,6 +17,7 @@ const pairs = [
   ["Blog-FSMA204", "/blog/fsma-204", "/en/blog/fsma-204"],
   ["Blog-Trazabilidad", "/blog/trazabilidad", "/en/blog/traceability"],
   ["Blog-Exportar", "/blog/exportar-alimentos", "/en/blog/exporting-food"],
+  ["Blog-QR", "/blog/trazabilidad-qr", "/en/blog/qr-traceability"],
   ["Politica", "/política-de-tratamiento-de-datos", "/en/privacy-policy"],
   ["Terminos", "/terminos-y-condiciones", "/en/terms-and-conditions"],
 ] as const;

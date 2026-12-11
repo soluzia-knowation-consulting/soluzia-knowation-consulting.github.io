@@ -30,6 +30,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogExportarAlimentosRouteImport } from './routes/blog.exportar-alimentos'
 import { Route as BlogFsma204RouteImport } from './routes/blog.fsma-204'
 import { Route as BlogTrazabilidadRouteImport } from './routes/blog.trazabilidad'
+import { Route as BlogTrazabilidadQrRouteImport } from './routes/blog.trazabilidad-qr'
 import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnAgenticRouteImport } from './routes/en.agentic'
 import { Route as EnContactRouteImport } from './routes/en.contact'
@@ -44,6 +45,7 @@ import { Route as EnTermsAndConditionsRouteImport } from './routes/en.terms-and-
 import { Route as EnTraceRouteImport } from './routes/en.trace'
 import { Route as EnBlogExportingFoodRouteImport } from './routes/en.blog.exporting-food'
 import { Route as EnBlogFsma204RouteImport } from './routes/en.blog.fsma-204'
+import { Route as EnBlogQrTraceabilityRouteImport } from './routes/en.blog.qr-traceability'
 import { Route as EnBlogTraceabilityRouteImport } from './routes/en.blog.traceability'
 
 const IndexRoute = IndexRouteImport.update({
@@ -152,6 +154,11 @@ const BlogTrazabilidadRoute = BlogTrazabilidadRouteImport.update({
   path: '/blog/trazabilidad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogTrazabilidadQrRoute = BlogTrazabilidadQrRouteImport.update({
+  id: '/blog/trazabilidad-qr',
+  path: '/blog/trazabilidad-qr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnIndexRoute = EnIndexRouteImport.update({
   id: '/en/',
   path: '/en/',
@@ -222,6 +229,11 @@ const EnBlogFsma204Route = EnBlogFsma204RouteImport.update({
   path: '/en/blog/fsma-204',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnBlogQrTraceabilityRoute = EnBlogQrTraceabilityRouteImport.update({
+  id: '/en/blog/qr-traceability',
+  path: '/en/blog/qr-traceability',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnBlogTraceabilityRoute = EnBlogTraceabilityRouteImport.update({
   id: '/en/blog/traceability',
   path: '/en/blog/traceability',
@@ -249,6 +261,7 @@ export interface FileRoutesByFullPath {
   '/blog/exportar-alimentos': typeof BlogExportarAlimentosRoute
   '/blog/fsma-204': typeof BlogFsma204Route
   '/blog/trazabilidad': typeof BlogTrazabilidadRoute
+  '/blog/trazabilidad-qr': typeof BlogTrazabilidadQrRoute
   '/en/agentic': typeof EnAgenticRoute
   '/en/contact': typeof EnContactRoute
   '/en/events': typeof EnEventsRoute
@@ -264,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/en/': typeof EnIndexRoute
   '/en/blog/exporting-food': typeof EnBlogExportingFoodRoute
   '/en/blog/fsma-204': typeof EnBlogFsma204Route
+  '/en/blog/qr-traceability': typeof EnBlogQrTraceabilityRoute
   '/en/blog/traceability': typeof EnBlogTraceabilityRoute
 }
 export interface FileRoutesByTo {
@@ -287,6 +301,7 @@ export interface FileRoutesByTo {
   '/blog/exportar-alimentos': typeof BlogExportarAlimentosRoute
   '/blog/fsma-204': typeof BlogFsma204Route
   '/blog/trazabilidad': typeof BlogTrazabilidadRoute
+  '/blog/trazabilidad-qr': typeof BlogTrazabilidadQrRoute
   '/en/agentic': typeof EnAgenticRoute
   '/en/contact': typeof EnContactRoute
   '/en/events': typeof EnEventsRoute
@@ -302,6 +317,7 @@ export interface FileRoutesByTo {
   '/en': typeof EnIndexRoute
   '/en/blog/exporting-food': typeof EnBlogExportingFoodRoute
   '/en/blog/fsma-204': typeof EnBlogFsma204Route
+  '/en/blog/qr-traceability': typeof EnBlogQrTraceabilityRoute
   '/en/blog/traceability': typeof EnBlogTraceabilityRoute
 }
 export interface FileRoutesById {
@@ -326,6 +342,7 @@ export interface FileRoutesById {
   '/blog/exportar-alimentos': typeof BlogExportarAlimentosRoute
   '/blog/fsma-204': typeof BlogFsma204Route
   '/blog/trazabilidad': typeof BlogTrazabilidadRoute
+  '/blog/trazabilidad-qr': typeof BlogTrazabilidadQrRoute
   '/en/agentic': typeof EnAgenticRoute
   '/en/contact': typeof EnContactRoute
   '/en/events': typeof EnEventsRoute
@@ -341,6 +358,7 @@ export interface FileRoutesById {
   '/en/': typeof EnIndexRoute
   '/en/blog/exporting-food': typeof EnBlogExportingFoodRoute
   '/en/blog/fsma-204': typeof EnBlogFsma204Route
+  '/en/blog/qr-traceability': typeof EnBlogQrTraceabilityRoute
   '/en/blog/traceability': typeof EnBlogTraceabilityRoute
 }
 export interface FileRouteTypes {
@@ -366,6 +384,7 @@ export interface FileRouteTypes {
     | '/blog/exportar-alimentos'
     | '/blog/fsma-204'
     | '/blog/trazabilidad'
+    | '/blog/trazabilidad-qr'
     | '/en/agentic'
     | '/en/contact'
     | '/en/events'
@@ -381,6 +400,7 @@ export interface FileRouteTypes {
     | '/en/'
     | '/en/blog/exporting-food'
     | '/en/blog/fsma-204'
+    | '/en/blog/qr-traceability'
     | '/en/blog/traceability'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -404,6 +424,7 @@ export interface FileRouteTypes {
     | '/blog/exportar-alimentos'
     | '/blog/fsma-204'
     | '/blog/trazabilidad'
+    | '/blog/trazabilidad-qr'
     | '/en/agentic'
     | '/en/contact'
     | '/en/events'
@@ -419,6 +440,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/en/blog/exporting-food'
     | '/en/blog/fsma-204'
+    | '/en/blog/qr-traceability'
     | '/en/blog/traceability'
   id:
     | '__root__'
@@ -442,6 +464,7 @@ export interface FileRouteTypes {
     | '/blog/exportar-alimentos'
     | '/blog/fsma-204'
     | '/blog/trazabilidad'
+    | '/blog/trazabilidad-qr'
     | '/en/agentic'
     | '/en/contact'
     | '/en/events'
@@ -457,6 +480,7 @@ export interface FileRouteTypes {
     | '/en/'
     | '/en/blog/exporting-food'
     | '/en/blog/fsma-204'
+    | '/en/blog/qr-traceability'
     | '/en/blog/traceability'
   fileRoutesById: FileRoutesById
 }
@@ -481,6 +505,7 @@ export interface RootRouteChildren {
   BlogExportarAlimentosRoute: typeof BlogExportarAlimentosRoute
   BlogFsma204Route: typeof BlogFsma204Route
   BlogTrazabilidadRoute: typeof BlogTrazabilidadRoute
+  BlogTrazabilidadQrRoute: typeof BlogTrazabilidadQrRoute
   EnAgenticRoute: typeof EnAgenticRoute
   EnContactRoute: typeof EnContactRoute
   EnEventsRoute: typeof EnEventsRoute
@@ -496,6 +521,7 @@ export interface RootRouteChildren {
   EnIndexRoute: typeof EnIndexRoute
   EnBlogExportingFoodRoute: typeof EnBlogExportingFoodRoute
   EnBlogFsma204Route: typeof EnBlogFsma204Route
+  EnBlogQrTraceabilityRoute: typeof EnBlogQrTraceabilityRoute
   EnBlogTraceabilityRoute: typeof EnBlogTraceabilityRoute
 }
 
@@ -648,6 +674,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogTrazabilidadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/trazabilidad-qr': {
+      id: '/blog/trazabilidad-qr'
+      path: '/blog/trazabilidad-qr'
+      fullPath: '/blog/trazabilidad-qr'
+      preLoaderRoute: typeof BlogTrazabilidadQrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/': {
       id: '/en/'
       path: '/en'
@@ -746,6 +779,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnBlogFsma204RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/blog/qr-traceability': {
+      id: '/en/blog/qr-traceability'
+      path: '/en/blog/qr-traceability'
+      fullPath: '/en/blog/qr-traceability'
+      preLoaderRoute: typeof EnBlogQrTraceabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/blog/traceability': {
       id: '/en/blog/traceability'
       path: '/en/blog/traceability'
@@ -778,6 +818,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogExportarAlimentosRoute: BlogExportarAlimentosRoute,
   BlogFsma204Route: BlogFsma204Route,
   BlogTrazabilidadRoute: BlogTrazabilidadRoute,
+  BlogTrazabilidadQrRoute: BlogTrazabilidadQrRoute,
   EnAgenticRoute: EnAgenticRoute,
   EnContactRoute: EnContactRoute,
   EnEventsRoute: EnEventsRoute,
@@ -793,6 +834,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnIndexRoute: EnIndexRoute,
   EnBlogExportingFoodRoute: EnBlogExportingFoodRoute,
   EnBlogFsma204Route: EnBlogFsma204Route,
+  EnBlogQrTraceabilityRoute: EnBlogQrTraceabilityRoute,
   EnBlogTraceabilityRoute: EnBlogTraceabilityRoute,
 }
 export const routeTree = rootRouteImport
