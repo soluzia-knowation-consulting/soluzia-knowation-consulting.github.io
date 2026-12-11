@@ -34,28 +34,8 @@ function loadHubspot(): Promise<void> {
 }
 
 /** Widgets oficiales de X (líneas de tiempo incrustadas). */
-type XWindow = {
-  twttr?: {
-    widgets: {
-      /** Reemplaza los anclas .twitter-timeline del subárbol dado por el feed incrustado. */
-      load: (target?: HTMLElement) => void;
-    };
-  };
-};
-let xWidgetsPromise: Promise<void> | null = null;
-
-/** Inserta una sola vez el script oficial de widgets de X. */
-function loadXWidgets(): Promise<void> {
-  xWidgetsPromise ??= new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://platform.twitter.com/widgets.js";
-    s.charset = "utf-8";
-    s.onload = () => resolve();
-    s.onerror = () => { xWidgetsPromise = null; reject(new Error("X widgets no cargó")); };
-    document.head.appendChild(s);
-  });
-  return xWidgetsPromise;
-}
+/** Script publicado del feed de Curator.io (publicaciones de X en la página de Eventos). */
+const CURATOR_SRC = "https://cdn.curator.io/published/748ca583-476a-4a03-b625-fae6bae04e5d.js";
 
 export function SoluziaPage({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -99,41 +79,45 @@ export function SoluziaPage({ html }: { html: string }) {
       });
     }
 
-    // Línea de tiempo de X (Twitter): cargamos widgets.js una vez y le pedimos que
-    // convierta el ancla .twitter-timeline en el feed incrustado. El ancla es el código
-    // canónico del generador oficial de X; si el iframe no aparece en 12 segundos
-    // (bloqueadores, cortes de X), se muestra la tarjeta de respaldo con el enlace al perfil.
-    root.querySelectorAll<HTMLElement>("[data-x-timeline]").forEach((el) => {
+    // Feed de Curator.io (publicaciones de X en la página de Eventos): los <script>
+    // dentro de innerHTML no se ejecutan, así que (re)inyectamos el script publicado
+    // tras cada montaje — Curator pinta el feed en su contenedor. Si en 14 segundos no
+    // hay contenido (bloqueadores, caída del servicio), se muestra la tarjeta de
+    // respaldo con el enlace al perfil en X.
+    root.querySelectorAll<HTMLElement>("[data-curator-feed]").forEach((el) => {
       if (el.dataset["loaded"]) return;
       el.dataset["loaded"] = "1";
-      const showFallback = () => el.querySelectorAll<HTMLElement>(".x-fallback").forEach((f) => (f.style.display = "flex"));
-      loadXWidgets()
-        .then(() => {
-          const widgets = (window as unknown as XWindow).twttr?.widgets;
-          if (!widgets) throw new Error("widgets.js no expuso twttr");
-          widgets.load(el);
-          return new Promise<void>((resolve, reject) => {
-            const started = Date.now();
-            const poll = window.setInterval(() => {
-              if (el.querySelector("iframe")) {
-                window.clearInterval(poll);
-                resolve();
-              } else if (Date.now() - started > 12000) {
-                window.clearInterval(poll);
-                reject(new Error("X no incrustó la línea de tiempo"));
-              }
-            }, 400);
-            cleanups.push(() => window.clearInterval(poll));
-          });
-        })
-        .then(() => {
+      const container = el.querySelector<HTMLElement>("[id^='curator-feed']");
+      if (!container) return;
+      const showFallback = () => {
+        container.style.display = "none";
+        el.querySelectorAll<HTMLElement>(".x-fallback").forEach((f) => (f.style.display = "flex"));
+      };
+      // En navegación SPA el script ya no se reejecuta solo: retiramos las marcas
+      // previas para que el loader oficial corra de nuevo sobre el contenedor nuevo.
+      document.querySelectorAll('script[data-curator-script="1"]').forEach((n) => n.remove());
+      const started = Date.now();
+      const poll = window.setInterval(() => {
+        // El widget cargado mide bastante más que el enlace "Powered by Curator.io".
+        if (container.offsetHeight > 120) {
+          window.clearInterval(poll);
           el.querySelectorAll<HTMLElement>(".x-fallback").forEach((f) => (f.style.display = "none"));
-        })
-        .catch(() => {
-          // Sin feed: la tarjeta de respaldo con el enlace al perfil queda visible.
-          delete el.dataset["loaded"];
+        } else if (Date.now() - started > 14000) {
+          window.clearInterval(poll);
           showFallback();
-        });
+        }
+      }, 400);
+      cleanups.push(() => window.clearInterval(poll));
+      const s = document.createElement("script");
+      s.src = CURATOR_SRC;
+      s.async = true;
+      s.charset = "UTF-8";
+      s.dataset["curatorScript"] = "1";
+      s.onerror = () => {
+        window.clearInterval(poll);
+        showFallback();
+      };
+      document.head.appendChild(s);
     });
 
     // Desplazamiento al fragmento (#ancla) tras navegar
