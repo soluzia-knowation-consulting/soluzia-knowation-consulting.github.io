@@ -12,7 +12,7 @@ const keywords = [
   "food exporters", "export traceability", "food traceability software Colombia",
   "receiving packing storage shipping", "lot records", "Colombia",
   "traceability Colombia", "food traceability", "food traceability Colombia",
-  "aquaculture traceability", "fish farming traceability",
+  "aquaculture traceability", "fish farming traceability", "food traceability Latin America",
 ];
 const faq = [
   {

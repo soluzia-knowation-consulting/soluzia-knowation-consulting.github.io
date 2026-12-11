@@ -13,7 +13,8 @@ const keywords = [
   "AI agents", "artificial intelligence", "digital transformation",
   "food industry", "Colombia", "United States",
   "agritech", "agtech", "agriculture technology", "agribusiness software",
-  "food industry technology",
+  "food industry technology", "technology company Colombia",
+  "technology solutions Latin America",
 ];
 const portfolio = [
   { name: "SoluzIA Trace — Food traceability software", url: "/en/trace" },

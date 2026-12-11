@@ -4,7 +4,7 @@ import { pageHead } from "@/lib/seo";
 import { SoluziaPage } from "@/components/SoluziaPage";
 import html from "@/content/pages/Blog-FSMA204.html?raw";
 
-const title = "FSMA 204: requisitos de la norma FDA y cómo prepararse | Blog SoluzIA";
+const title = "FSMA 204: requisitos FDA y cómo prepararse | Blog SoluzIA";
 const description = "Conozca qué exige FSMA 204, a quién aplica, los eventos CTE y datos KDE, y cómo cumplir la norma FDA para exportar alimentos a Estados Unidos.";
 const keywords = [
   "normas FSMA", "normas FDA", "FSMA 204", "regla de trazabilidad de la FDA",

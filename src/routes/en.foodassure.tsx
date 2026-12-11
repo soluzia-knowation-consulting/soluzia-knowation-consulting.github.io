@@ -14,6 +14,7 @@ const keywords = [
   "FDA compliance", "FSMA compliance", "FSMA 204 compliance", "FSMA regulations",
   "FDA regulations", "food safety assurance", "FSMA 204 assurance",
   "food exports", "exporting food to the United States", "food safety consulting",
+  "FSMA 204 consulting Latin America", "exporting food from Colombia",
 ];
 const faq = [
   {

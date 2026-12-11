@@ -4,7 +4,7 @@ import { pageHead } from "@/lib/seo";
 import { SoluziaPage } from "@/components/SoluziaPage";
 import html from "@/content/pages/IoT.html?raw";
 
-const title = "Gestión de flotas, rastreo vehicular y monitoreo IoT | SoluzIA IoT";
+const title = "Gestión de flotas, rastreo vehicular e IoT | SoluzIA IoT";
 const description = "Controle flotas, activos y personal en campo con geolocalización, sensores, alertas y una torre de control para transporte propio y tercerizado.";
 const keywords = [
   "gestión de flotas", "rastreo vehicular", "torre de control", "monitoreo IoT",

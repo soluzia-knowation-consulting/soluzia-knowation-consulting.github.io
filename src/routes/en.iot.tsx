@@ -8,7 +8,7 @@ export const Route = createFileRoute("/en/iot")({
   staticData: { sitemap: true },
   head: () => pageHead({
     path: "/en/iot",
-    title: "Fleet management, vehicle tracking & IoT monitoring | SoluzIA IoT",
+    title: "Fleet management, vehicle tracking & IoT | SoluzIA IoT",
     description: "Manage fleets, assets and field staff with geolocation, sensors, alerts and a control tower for owned and third-party transport.",
     label: "SoluzIA IoT",
     lang: "en",

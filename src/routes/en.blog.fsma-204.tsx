@@ -8,7 +8,7 @@ export const Route = createFileRoute("/en/blog/fsma-204")({
   staticData: { sitemap: true },
   head: () => pageHead({
     path: "/en/blog/fsma-204",
-    title: "FSMA 204: FDA rule requirements and how to prepare | SoluzIA Blog",
+    title: "FSMA 204: FDA requirements & how to prepare | SoluzIA Blog",
     description: "Learn what FSMA 204 requires, who it applies to, CTEs and KDEs, and how to comply with the FDA rule for food exports to the United States.",
     label: "FSMA 204: requirements and preparation",
     lang: "en",

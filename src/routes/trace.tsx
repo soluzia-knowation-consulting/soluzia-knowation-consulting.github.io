@@ -12,7 +12,7 @@ const keywords = [
   "exportadores de alimentos", "trazabilidad para exportación", "software de trazabilidad Colombia",
   "recepción empaque almacenamiento despacho", "registros por lote", "Colombia",
   "trazabilidad Colombia", "trazabilidad alimentaria", "trazabilidad de alimentos Colombia",
-  "piscicultura", "trazabilidad piscícola", "acuicultura",
+  "piscicultura", "trazabilidad piscícola", "acuicultura", "trazabilidad de alimentos Latinoamérica",
 ];
 const faq = [
   {

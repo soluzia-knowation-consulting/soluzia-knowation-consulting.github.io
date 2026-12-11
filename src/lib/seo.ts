@@ -22,6 +22,23 @@ export const siteStructuredData = {
       legalName: "SoluzIA Knowation Consulting S.A.S.",
       url: `${SITE_ORIGIN}/`,
       logo: new URL(corporateLogo.url, SITE_ORIGIN).href,
+      // Datos de contacto publicados en la página de Contacto del sitio.
+      address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" },
+      email: "federico.urzola@soluzia.co",
+      contactPoint: [
+        { "@type": "ContactPoint", contactType: "customer service", telephone: "+573053193439", areaServed: "CO", availableLanguage: ["es", "en"] },
+        { "@type": "ContactPoint", contactType: "sales", telephone: "+18065602912", areaServed: "US", availableLanguage: ["es", "en"] },
+      ],
+      areaServed: [
+        { "@type": "Country", name: "Colombia" },
+        { "@type": "Country", name: "Estados Unidos" },
+      ],
+      knowsAbout: [
+        "trazabilidad de alimentos", "FSMA 204", "normas FDA", "inocuidad alimentaria",
+        "exportación de alimentos", "IoT", "gestión de flotas", "rastreo vehicular",
+        "digitalización de documentos", "OCR", "gestión de recursos humanos",
+        "agentes de inteligencia artificial", "agritech", "software para la industria de alimentos",
+      ],
       sameAs: [
         "https://www.linkedin.com/company/soluzia-knowation-consulting",
         "https://www.instagram.com/soluzia.knowation.consulting",
@@ -34,7 +51,7 @@ export const siteStructuredData = {
       "@id": websiteId,
       url: `${SITE_ORIGIN}/`,
       name: "SoluzIA",
-      inLanguage: "es",
+      inLanguage: ["es", "en"],
       publisher: { "@id": organizationId },
     },
   ],
@@ -177,13 +194,17 @@ export function pageHead({ path, title, description, label, service, articleHead
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: shareImage },
-      ...(lang === "en" ? [{ property: "og:locale", content: "en_US" }] : []),
+      // Locale principal de cada versión: español de Colombia e inglés de EE. UU.
+      { property: "og:locale", content: lang === "en" ? "en_US" : "es_CO" },
     ],
     links: [
       { rel: "canonical", href: url },
       ...(alternates
         ? [
             { rel: "alternate", hrefLang: "es", href: new URL(alternates.es, SITE_ORIGIN).href },
+            // La misma página en español sirve a Colombia y a Latinoamérica.
+            { rel: "alternate", hrefLang: "es-CO", href: new URL(alternates.es, SITE_ORIGIN).href },
+            { rel: "alternate", hrefLang: "es-419", href: new URL(alternates.es, SITE_ORIGIN).href },
             { rel: "alternate", hrefLang: "en", href: new URL(alternates.en, SITE_ORIGIN).href },
             { rel: "alternate", hrefLang: "x-default", href: new URL(alternates.es, SITE_ORIGIN).href },
           ]

@@ -15,7 +15,8 @@ const keywords = [
   "aseguramiento FSMA", "aseguramiento FDA", "aseguramiento FSMA 204",
   "consultoría para cumplimiento FSMA", "consultoría para cumplimiento FSMA 204",
   "normas FSMA", "normas FDA", "exportaciones de alimentos", "exportar alimentos",
-  "inocuidad alimentaria Colombia",
+  "inocuidad alimentaria Colombia", "consultoría FSMA 204 Latinoamérica",
+  "exportar alimentos desde Colombia",
 ];
 const faq = [
   {
