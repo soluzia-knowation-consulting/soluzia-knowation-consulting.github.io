@@ -18,23 +18,42 @@
 </header><main>
 <section aria-labelledby="Contacto--contact-title" class="contact-section section-pad">
 <div class="contact-image"><img alt="Friendly coordinator reviewing her operation from a tablet" src="/assets/soluzia-3.jpg"/></div>
+<div class="contact-person">
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-family: 'Montserrat', Arial, sans-serif; font-size: 18px; font-weight: 800; color: var(--navy)">Federico Urzola</div><div style="color: var(--body-strong); font-weight: 600">Traceability and Compliance Consultant</div><div style="color: var(--muted)">BDM | SoluzIA Knowation Consulting</div><div style="display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin-top: 6px"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Bogotá, Colombia</div><div class="contact-location">Lubbock, Texas, United States</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<a href="tel:+573053193439" style="display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>+57 305 319 3439</a>
+<a href="tel:+18065602912" style="display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>+1 806 560 2912</a>
+<a href="mailto:federico.urzola@soluzia.co" style="display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect height="16" rx="2" width="20" x="2" y="4"></rect></svg>federico.urzola@soluzia.co</a>
+<a href="https://www.soluzia.co" style="display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>www.soluzia.co</a>
+</div>
+</div>
+
+<div class="contact-process">
+<p class="contact-process-title">How we work with each client</p>
+<ol>
+<li><strong>We understand your business.</strong> We start from your goals, your teams and the reality of your operation.</li>
+<li><strong>We analyze your processes.</strong> We identify friction points and concrete opportunities for improvement.</li>
+<li><strong>We define a viable solution.</strong> Aligned with your goals and the systems you already have.</li>
+<li><strong>We implement and support adoption.</strong> Custom software, integrations, automation and AI when the answer calls for technology.</li>
+</ol>
+</div>
 <div class="contact-copy">
 <p class="eyebrow">Contact</p>
 <h1 id="Contacto--contact-title">Contact and business advisory with SoluzIA</h1>
 <p>Tell us what you need to solve and which solution interests you. An initial consultation lets us identify the challenge and propose a concrete next step.</p>
-<form class="contact-form" data-contact-form data-endpoint="https://api.soluzia.com.co/contacto" data-success="Thank you! Your message has been registered and we will get back to you shortly." data-failure="We couldn't send your message right now. Email us at federico.urzola@soluzia.co and we will gladly assist you.">
-<label>Full name<input name="name" required autocomplete="name" maxlength="120"/></label>
+<form class="contact-form" data-contact-form data-products-error="Please select at least one solution of interest." data-endpoint="https://api.soluzia.com.co/contacto" data-success="Thank you! Your message has been registered and we will get back to you shortly." data-failure="We couldn't send your message right now. Email us at federico.urzola@soluzia.co and we will gladly assist you.">
+<label>Full name <span class="req">*</span><input name="name" required minlength="2" autocomplete="name" maxlength="120"/></label>
 <div class="form-row">
-<label>Email address<input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="160"/></label>
-<label>Phone<input name="phone" autocomplete="tel" inputmode="tel" maxlength="40"/></label>
+<label>Email address <span class="req">*</span><input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="160"/></label>
+<label>Phone <span class="req">*</span><input name="phone" required pattern="[0-9+() -]{7,20}" title="Only numbers and the signs + ( ) -" autocomplete="tel" inputmode="tel" maxlength="20"/></label>
 </div>
 <div class="form-row">
-<label>Company<input name="company" autocomplete="organization" maxlength="120"/></label>
-<label>Country<input name="country" autocomplete="country-name" maxlength="60"/></label>
+<label>Company <span class="req">*</span><input name="company" required minlength="2" autocomplete="organization" maxlength="120"/></label>
+<label>Country <span class="req">*</span><input name="country" required minlength="2" autocomplete="country-name" maxlength="60"/></label>
 </div>
-<label>Tell us what you need to solve and which solution interests you<textarea name="message" required rows="4" maxlength="4000"></textarea></label>
+<label>Tell us what you need to solve <span class="optional">(optional)</span><textarea name="message" rows="4" maxlength="4000"></textarea></label>
 <fieldset class="form-checks">
-<legend>Solutions of interest (choose one or more)</legend>
+<legend>Solutions of interest (choose one or more) <span class="req">*</span></legend>
 <label><input type="checkbox" name="products" value="SoluzIA Trace"/>SoluzIA Trace</label>
 <label><input type="checkbox" name="products" value="SoluzIA FoodAssure"/>SoluzIA FoodAssure</label>
 <label><input type="checkbox" name="products" value="SoluzIA IoT"/>SoluzIA IoT</label>
@@ -56,15 +75,6 @@
 <p class="form-status" data-contact-status role="status"></p>
 <p class="form-note">Your data is sent through our api.soluzia.com.co service and stored in SoluzIA's database only to respond to your request; see the <a href="/en/privacy-policy" style="color: var(--blue); font-weight: 700">privacy policy</a>.</p>
 </form>
-<div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px 24px; font-size: 16px">
-<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-family: 'Montserrat', Arial, sans-serif; font-size: 18px; font-weight: 800; color: var(--navy)">Federico Urzola</div><div style="color: var(--body-strong); font-weight: 600">Traceability and Compliance Consultant</div><div style="color: var(--muted)">BDM | SoluzIA Knowation Consulting</div><div style="display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin-top: 6px"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Bogotá, Colombia</div><div class="contact-location">Lubbock, Texas, United States</div></div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<a href="tel:+573053193439" style="display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>+57 305 319 3439</a>
-<a href="tel:+18065602912" style="display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>+1 806 560 2912</a>
-<a href="mailto:federico.urzola@soluzia.co" style="display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect height="16" rx="2" width="20" x="2" y="4"></rect></svg>federico.urzola@soluzia.co</a>
-<a href="https://www.soluzia.co" style="display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex: none" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>www.soluzia.co</a>
-</div>
-</div>
 </div>
 </section>
 </main><footer class="site-footer">

@@ -54,6 +54,14 @@ export function SoluziaPage({ html }: { html: string }) {
       };
       const onSubmit = async (event: SubmitEvent) => {
         event.preventDefault();
+        // Validación de selección múltiple: al menos una solución de interés.
+        const productBoxes = Array.from(
+          form.querySelectorAll<HTMLInputElement>('input[name="products"]'),
+        );
+        if (productBoxes.length > 0 && !productBoxes.some((el) => el.checked)) {
+          show(form.dataset["productsError"] ?? "Seleccione al menos una solución.", false);
+          return;
+        }
         const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
         button?.setAttribute("disabled", "");
         const data = Object.fromEntries(new FormData(form).entries());
