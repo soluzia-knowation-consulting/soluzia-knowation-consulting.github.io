@@ -63,7 +63,9 @@ def title_page(pdf):
         "8. Limites de las capas gratuitas (y que pasa si se pasan)",
         "9. Cuentas, accesos y contrasenas",
         "10. Que hacer si algo falla (solucion de problemas)",
-        "11. Glosario para no tecnicos",
+        "11. El portal interno /admin",
+        "12. Prototipar y salir de Lovable con este stack",
+        "13. Glosario para no tecnicos",
     ]
     for it in items:
         pdf.cell(5, 6, "")
@@ -299,6 +301,7 @@ def build():
         ("src/components/SoluziaPage.tsx", "El molde que dibuja cada pagina y contiene la logica "
                                           "del formulario (a quien enviar los datos)."),
         ("src/routes/", "Las rutas del sitio (que direccion muestra que pagina)."),
+        ("src/routes/admin.tsx", "El portal interno de administracion (ver seccion 11)."),
         ("worker/", "EL BACKEND DEL FORMULARIO. Carpeta aparte con su propio programa."),
         ("worker/src/worker.js", "El codigo del Worker: valida, guarda y notifica."),
         ("worker/wrangler.toml", "La configuracion del Worker: dominio, destinatarios, base de datos."),
@@ -436,7 +439,75 @@ def build():
 
     # ---------------------------------------------------------------- 11
     pdf.add_page()
-    h1(pdf, "11. Glosario para no tecnicos")
+    # ---------------------------------------------------------------- 11
+    pdf.add_page()
+    h1(pdf, "11. El portal interno /admin")
+    p(pdf,
+      "Direccion: soluzia.com.co/admin. Es el centro de mando de los envios del formulario. "
+      "No aparece en menus, ni en Google (noindex y bloqueado en robots.txt).")
+    kv_list(pdf, [
+        ("Usuario", "jose.rosales@soluzia.co (unico usuario; la contrasena solo la sabe Jose)."),
+        ("Consultar", "Tabla con todos los envios: fecha de Colombia, contacto, empresa, pais,"),
+        ("", "soluciones de interes, mensaje y sellos de consentimiento."),
+        ("Buscar", "Por correo, nombre, empresa, mensaje o solucion."),
+        ("Notas internas", "Cada envio tiene un campo de nota con boton Guardar; queda en la base."),
+        ("Borrar", "Boton por fila con confirmacion individual."),
+        ("Depurar", "Tres modos: borrar los mayores de N dias, borrar lo que coincida con la"),
+        ("", "busqueda, o borrar TODO (exige escribir BORRAR)."),
+        ("Exportar", "Boton Exportar CSV: descarga todo (o lo filtrado) listo para Excel."),
+    ])
+    h2(pdf, "Como funciona la seguridad del portal")
+    p(pdf,
+      "La contrasena NUNCA esta en la pagina: quien inspeccione el HTML o el JavaScript solo "
+      "ve un formulario vacio. Al entrar, la contrasena viaja cifrada (HTTPS) al Worker, que la "
+      "valida contra su hash SHA-256 guardado como secreto de Cloudflare. No existe ningun "
+      "formulario de registro: nadie puede darse de alta. Maximo 5 intentos fallidos de login "
+      "por hora y por IP (se registran en la tabla login_attempts). La sesion es un token "
+      "firmado que vence a las 8 horas y pide re-login.")
+    h2(pdf, "Si se olvida o se quiere cambiar la contrasena")
+    step(pdf, 1, "Desde Git Bash, generar el hash de la nueva contrasena:")
+    code(pdf,
+         'python -c "import hashlib; print(hashlib.sha256(\'NUEVACLAVE\'.encode()).hexdigest())"',
+         "Cambia NUEVACLAVE por la contrasena nueva. Copia el hash que imprime.")
+    step(pdf, 2, "Guardar el hash en el Worker (desde la carpeta worker/):")
+    code(pdf, 'echo "EL_HASH_AQUI" | npx wrangler secret put ADMIN_PASSWORD_HASH')
+    p(pdf, "El cambio es inmediato: no hay que redesplegar ni avisar a nadie. La contrasena nueva "
+           "no debe escribirse nunca en chats ni archivos.")
+
+    # ---------------------------------------------------------------- 12
+    pdf.add_page()
+    h1(pdf, "12. Prototipar y salir de Lovable con este stack")
+    p(pdf,
+      "Este stack ya es una plataforma completa de prototipado: hosting, base de datos, "
+      "backend, correos y autenticacion. Para todo efecto practico, es el equivalente propio "
+      "de lo que ofrecen los constructores con IA tipo Lovable, pero sin creditos ni limites "
+      "de mensajes, y con todo bajo control de SoluzIA:")
+    kv_list(pdf, [
+        ("Hosting", "GitHub Pages: gratis, publicacion automatica en ~3 minutos tras cada cambio."),
+        ("Base de datos", "Cloudflare D1 (la de los formularios; sirve para cualquier prototipo)."),
+        ("Backend / API", "Cloudflare Workers: cualquier endpoint y logica de negocio."),
+        ("Correos", "Resend (ya verificado con soluzia.click)."),
+        ("Autenticacion", "La del portal /admin, reutilizable para cualquier area privada."),
+    ])
+    h2(pdf, "El ciclo de prototipado")
+    p(pdf,
+      "Pedir la pantalla o flujo al asistente de codigo -> el construye con las pruebas "
+      "automaticas corriendo -> git push -> en unos 3 minutos esta en produccion con dominio "
+      "propio. Asi se construyo todo lo documentado en este manual: consentimientos, portal, "
+      "manuales y cambios de contenido.")
+    h2(pdf, "Como migrar un proyecto que este en Lovable")
+    step(pdf, 1, "En Lovable: conectar el proyecto a un repositorio de GitHub (exportacion con un clic).")
+    step(pdf, 2, "Dar el nombre del repositorio al asistente de codigo; el trae el codigo aqui.")
+    step(pdf, 3, "Adaptar: lo visual (React + Tailwind) funciona igual; lo que dependa de Supabase "
+                 "se recablea al Workers + D1 propio.")
+    step(pdf, 4, "Publicar como ruta nueva (p. ej. /trace-landing) o como subdominio, y cancelar Lovable.")
+    p(pdf,
+      "Unica consideracion: si el proyecto de Lovable usa funciones avanzadas de Supabase "
+      "(realtime, archivos grandes, login social), hay equivalentes en Cloudflare (R2 para "
+      "archivos, Turnstile + HMAC para autenticacion), pero es adaptacion manual que hace el "
+      "asistente, no algo automatico.")
+
+    h1(pdf, "13. Glosario para no tecnicos")
     terms = [
         ("Backend", "La parte invisible de un sistema: la que recibe, valida y guarda datos. Aqui, el Worker."),
         ("Base de datos (D1)", "El archivador digital donde quedan los mensajes recibidos."),

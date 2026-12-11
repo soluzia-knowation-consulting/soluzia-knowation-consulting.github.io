@@ -131,6 +131,17 @@ def build():
     p(pdf,
       "Este manual cubre la tercera parte: consultar la base de datos. No hay que instalar nada; "
       "se hace desde el panel de Cloudflare en el navegador.")
+    pdf.ln(2)
+    pdf.set_fill_color(230, 243, 255)
+    pdf.set_font("Helvetica", "B", 11)
+    pdf.set_text_color(*BLUE)
+    pdf.multi_cell(0, 6.5,
+        "ATAJO: el portal interno soluzia.com.co/admin permite ver, buscar, exportar a CSV y "
+        "borrar envios SIN escribir SQL. Este manual es el camino directo a la base de datos, "
+        "para cuando se necesita algo mas preciso o el portal no este a mano.",
+        fill=True, new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+    pdf.set_text_color(*DARK)
 
     h1(pdf, "2. Cómo entrar a la base de datos (paso a paso)")
     step(pdf, 1, "Abre dash.cloudflare.com e inicia sesión con el correo soluzia.consultores.sas@gmail.com.")
