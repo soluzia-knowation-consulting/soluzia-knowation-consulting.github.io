@@ -79,8 +79,14 @@ export default {
       .first();
     if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited" }, allowed, 429);
 
+    // Hora de Colombia (UTC-5 fijo, sin horario de verano) para referencia local.
+    const nowCO = new Date(Date.now() - 5 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 19)
+      .replace("T", " ");
+
     await env.DB.prepare(
-      "INSERT INTO submissions (name, email, phone, company, country, message, locale, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO submissions (name, email, phone, company, country, message, locale, ip, user_agent, created_at_co) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     )
       .bind(
         name.slice(0, 120),
@@ -91,7 +97,8 @@ export default {
         message.slice(0, 4000),
         locale,
         ip,
-        (request.headers.get("User-Agent") ?? "").slice(0, 250)
+        (request.headers.get("User-Agent") ?? "").slice(0, 250),
+        nowCO
       )
       .run();
 

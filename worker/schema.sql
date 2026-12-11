@@ -13,7 +13,8 @@ CREATE TABLE IF NOT EXISTS submissions (
   message TEXT NOT NULL,
   locale TEXT,
   ip TEXT,
-  user_agent TEXT
+  user_agent TEXT,
+  created_at_co TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_submissions_created ON submissions(created_at DESC);
