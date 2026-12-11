@@ -40,10 +40,10 @@ en GitHub Pages; el Worker vive en un subdominio propio con dominio personalizad
   configurable en `wrangler.toml`, separados por coma) con un resumen de todos los datos:
   nombre, correo, teléfono, empresa, país, idioma, fecha de recepción y el mensaje.
   Pasos: crea cuenta gratis en [resend.com](https://resend.com) (3.000 correos/mes) →
-  *Domains* → **Add domain**: `soluzia.com.co` → agrega los registros SPF/DKIM que indica
+  *Domains* → **Add domain**: `soluzia.click` → agrega los registros SPF/DKIM que indica
   en el DNS de Cloudflare (la zona ya está allí) → *Verify* → crea una **API key** →
   `npx wrangler secret put RESEND_API_KEY` (desde la carpeta `worker/`).
-  Con el dominio verificado, el remitente es `notificaciones@soluzia.co` (`NOTIFY_FROM`).
+  Con el dominio verificado, el remitente es `notificaciones@soluzia.click` (`NOTIFY_FROM`).
 
 - **Turnstile anti-spam** (además del honeypot y el límite por IP que ya trae):
   dashboard → *Turnstile` → widget para `soluzia.com.co` → copia la *secret key* →
