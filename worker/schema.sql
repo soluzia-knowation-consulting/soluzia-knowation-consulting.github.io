@@ -17,7 +17,16 @@ CREATE TABLE IF NOT EXISTS submissions (
   created_at_co TEXT,
   products TEXT,
   consent INTEGER,
-  marketing_optin INTEGER
+  marketing_optin INTEGER,
+  notes TEXT
+);
+
+-- Intentos de login del portal /admin (protección anti-fuerza-bruta).
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ip TEXT NOT NULL,
+  ok INTEGER NOT NULL DEFAULT 0,
+  ts TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_submissions_created ON submissions(created_at DESC);

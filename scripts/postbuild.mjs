@@ -63,7 +63,10 @@ async function sourceFilesFor(prerenderedPath) {
   return candidates;
 }
 
-const paths = await prerenderedPaths(PUBLIC_DIR);
+// El portal interno /admin es de acceso privado: no se publica en el sitemap.
+const EXCLUDED_FROM_SITEMAP = new Set(["/admin/"]);
+
+const paths = (await prerenderedPaths(PUBLIC_DIR)).filter((p) => !EXCLUDED_FROM_SITEMAP.has(p));
 const lastmodByPath = {};
 for (const path of paths) {
   lastmodByPath[path] = await lastmodFor(await sourceFilesFor(path));

@@ -13,6 +13,8 @@ ALLOWED_ORIGIN = "https://soluzia.com.co"
 NOTIFY_TO = "federico.urzola@soluzia.co,jose.rosales@soluzia.co"
 # Remitente del correo. Con el dominio soluzia.com.co verificado en Resend:
 NOTIFY_FROM = "Formulario SoluzIA <notificaciones@soluzia.click>"
+# Usuario autorizado del portal /admin (la contraseña vive como secreto ADMIN_PASSWORD_HASH).
+ADMIN_USER = "jose.rosales@soluzia.co"
 
 # Base de datos D1 que persiste los envíos.
 # Reemplaza database_id por el ID que te da Cloudflare al crear la base (worker/README.md, paso 1).
